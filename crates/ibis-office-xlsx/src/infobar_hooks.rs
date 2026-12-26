@@ -16,8 +16,9 @@ impl BaseEditor {
         // The spreadsheet screen: marked as final (`_MarkAsFinal` of docProps/custom.xml).
         if self.is_xlsx_mark_as_final() {
             Some(InfoBarKind::MarkAsFinal)
-        } else if self.opened_from_legacy && !self.read_only {
-            // An old .xls: same rule as the document screen's compatibility bar (no bar under `?view=1`).
+        } else if self.opened_from_legacy && !self.read_only && crate::shell::settings_dialog::compatibility_mode_notice_enabled() {
+            // An old .xls: same rule as the document screen's compatibility bar (no bar under `?view=1`); the
+            // Compatibility Mode notice can also be turned off in Settings > Spreadsheet.
             Some(InfoBarKind::LegacyFormat)
         } else {
             None

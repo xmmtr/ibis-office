@@ -1204,6 +1204,9 @@ shell.find.next-tip	다음
 shell.find.all-tip	모두 찾기
 shell.find.with-key	{name}({key})
 settings.spreadsheet	스프레드시트
+settings.spreadsheet.compatibility	호환 모드
+settings.spreadsheet.compat-mode-notice	.xls 통합 문서를 열 때 호환 모드 표시줄 표시
+settings.spreadsheet.compat-mode-notice-note	켬(기본값): 이전 형식(.xls)으로 통합 문서를 열면 리본 아래에 노란색 호환 모드 표시줄이 나타납니다. 끔: 표시줄을 표시하지 않습니다. 저장 방식은 바뀌지 않습니다.
 settings.spreadsheet.formula-bar-font	수식 입력줄의 영문자와 숫자 글꼴
 settings.spreadsheet.formula-bar-font-note	수식 입력줄에서 영문자와 숫자에 쓸 글꼴입니다(예: 마침표와 쉼표를 구분하기 쉬운 글꼴). 선택한 글꼴에 없는 문자(예: 일본어)는 기본 글꼴로 표시됩니다.
 settings.spreadsheet.formula-bar-font-default	기본(앱 글꼴)

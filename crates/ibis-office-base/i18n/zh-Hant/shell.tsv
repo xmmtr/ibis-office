@@ -1204,6 +1204,9 @@ shell.find.next-tip	下一個
 shell.find.all-tip	全部尋找
 shell.find.with-key	{name} ({key})
 settings.spreadsheet	試算表
+settings.spreadsheet.compatibility	相容模式
+settings.spreadsheet.compat-mode-notice	開啟 .xls 活頁簿時顯示相容模式提示列
+settings.spreadsheet.compat-mode-notice-note	開啟（預設）：以舊格式（.xls）開啟活頁簿時，在功能區下方顯示黃色相容模式提示列。關閉：不再顯示該提示列。此選項不影響儲存時的格式處理。
 settings.spreadsheet.formula-bar-font	編輯列的字母與數字字型
 settings.spreadsheet.formula-bar-font-note	編輯列中字母與數字使用的字型，例如能區分句號與逗號的字型。所選字型沒有的字元（如日文）會以一般字型顯示。
 settings.spreadsheet.formula-bar-font-default	預設（應用程式字型）

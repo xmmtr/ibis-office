@@ -1204,6 +1204,9 @@ shell.find.next-tip	下一个
 shell.find.all-tip	查找全部
 shell.find.with-key	{name} ({key})
 settings.spreadsheet	电子表格
+settings.spreadsheet.compatibility	兼容模式
+settings.spreadsheet.compat-mode-notice	打开 .xls 工作簿时显示兼容模式提示栏
+settings.spreadsheet.compat-mode-notice-note	开启（默认）：以旧格式（.xls）打开工作簿时，在功能区下方显示黄色兼容模式提示栏。关闭：不再显示该提示栏。此选项不影响保存时的格式处理。
 settings.spreadsheet.formula-bar-font	编辑栏中字母和数字的字体
 settings.spreadsheet.formula-bar-font-note	编辑栏中字母和数字使用的字体，例如能区分句号和逗号的字体。所选字体中没有的字符（如日文）将以常用字体显示。
 settings.spreadsheet.formula-bar-font-default	默认（应用字体）

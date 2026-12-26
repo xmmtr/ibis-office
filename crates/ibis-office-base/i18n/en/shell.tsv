@@ -1206,6 +1206,9 @@ shell.find.next-tip	Next
 shell.find.all-tip	Find All
 shell.find.with-key	{name} ({key})
 settings.spreadsheet	Spreadsheet
+settings.spreadsheet.compatibility	Compatibility Mode
+settings.spreadsheet.compat-mode-notice	Show the Compatibility Mode bar when opening .xls workbooks
+settings.spreadsheet.compat-mode-notice-note	On (default): a workbook opened in the old binary format (.xls) shows the yellow Compatibility Mode bar under the ribbon. Off: the bar is not shown. This does not change how the workbook is saved.
 settings.spreadsheet.formula-bar-font	Formula bar font for letters and digits
 settings.spreadsheet.formula-bar-font-note	The font for letters and digits in the formula bar, for example one that tells a full stop from a comma. Characters the chosen font lacks, such as Japanese, are shown in the usual font.
 settings.spreadsheet.formula-bar-font-default	Default (the app font)

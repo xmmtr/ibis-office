@@ -1202,6 +1202,9 @@ shell.find.next-tip	次へ
 shell.find.all-tip	すべて検索
 shell.find.with-key	{name}（{key}）
 settings.spreadsheet	スプレッドシート
+settings.spreadsheet.compatibility	互換モード
+settings.spreadsheet.compat-mode-notice	旧形式（.xls）のブックを開いたとき、互換モードのバーを表示する
+settings.spreadsheet.compat-mode-notice-note	オン（既定）：旧形式（.xls）のブックを開くと、リボンの下に黄色い互換モードのバーを表示します。オフ：バーを表示しません。保存時の扱いは変わりません。
 settings.spreadsheet.formula-bar-font	数式バーの英数フォント
 settings.spreadsheet.formula-bar-font-note	数式バーの英数字に使うフォントです。半角の「．」と「，」を見分けやすい書体を選べます。選んだ書体に無い文字（日本語など）は、今までの書体で表示します。
 settings.spreadsheet.formula-bar-font-default	既定（アプリの書体）
