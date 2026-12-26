@@ -796,6 +796,9 @@ settings.save.note	자동 복구 위치와 백업 형식 및 위치는 파일 �
 settings.save.web	웹 브라우저에서는 브라우저가 저장한 내용을 보관합니다.
 settings.trust.links-warning	다른 통합 문서에 연결된 통합 문서를 열 때 경고 표시줄 표시
 settings.trust.links-note	연결된 값은 마지막으로 저장한 상태 그대로 유지됩니다. 경고 표시줄 또는 데이터 > 통합 문서 링크에서 업데이트하십시오.
+settings.trust.compatibility	호환 모드
+settings.trust.compat-mode-notice	이전 형식 파일을 열 때 호환 모드 표시줄 표시
+settings.trust.compat-mode-notice-note	켬(기본값): 이전 형식 파일(Word 97-2003 또는 호환 모드 문서 .doc/.docx, Excel 97-2003 통합 문서 .xls, PowerPoint 97-2003 프레젠테이션 .ppt/.pps/.pot)을 열면 리본 아래에 노란색 호환 모드 표시줄이 나타납니다. 끔: 표시줄을 표시하지 않습니다. 저장 방식은 바뀌지 않습니다.
 settings.trust.macros	매크로
 settings.trust.macros-note	VBA 매크로는 실행되지 않습니다. 매크로가 있는 파일(.xlsm 등)은 매크로를 그대로 둔 채 저장됩니다.
 settings.qat.note	도구 모음 위의 제목 줄, 실행 취소 및 다시 실행 옆에 넣을 명령을 선택하십시오. 세 형식 모두 같으며, 문서에 없는 명령은 그 문서에 표시되지 않습니다.
@@ -1204,9 +1207,6 @@ shell.find.next-tip	다음
 shell.find.all-tip	모두 찾기
 shell.find.with-key	{name}({key})
 settings.spreadsheet	스프레드시트
-settings.spreadsheet.compatibility	호환 모드
-settings.spreadsheet.compat-mode-notice	.xls 통합 문서를 열 때 호환 모드 표시줄 표시
-settings.spreadsheet.compat-mode-notice-note	켬(기본값): 이전 형식(.xls)으로 통합 문서를 열면 리본 아래에 노란색 호환 모드 표시줄이 나타납니다. 끔: 표시줄을 표시하지 않습니다. 저장 방식은 바뀌지 않습니다.
 settings.spreadsheet.formula-bar-font	수식 입력줄의 영문자와 숫자 글꼴
 settings.spreadsheet.formula-bar-font-note	수식 입력줄에서 영문자와 숫자에 쓸 글꼴입니다(예: 마침표와 쉼표를 구분하기 쉬운 글꼴). 선택한 글꼴에 없는 문자(예: 일본어)는 기본 글꼴로 표시됩니다.
 settings.spreadsheet.formula-bar-font-default	기본(앱 글꼴)

@@ -381,15 +381,17 @@ pub const LIMITED_GRID_KEY: &str = "xlsx.grid.limited";
 /// Whether opening a CSV or TSV reads each field as Excel would (a date, a number, a formula; K0149): `1` for yes, anything else (the default) keeps every field as the text it is in the file.
 pub const CSV_EXCEL_COMPAT_KEY: &str = "xlsx.csv.excel-compat";
 
-/// The key of the Compatibility Mode information bar for .xls workbooks: `0` hides the bar (it is shown by default).
-pub const COMPAT_MODE_NOTICE_KEY: &str = "xlsx.compatibility-mode-notice";
+/// The key of the Compatibility Mode information bar for old-format files: `0` hides the bar (it is shown by default).
+/// Lives in Settings > Trust Center. (Was `xlsx.compatibility-mode-notice` before it covered every old format.)
+pub const COMPAT_MODE_NOTICE_KEY: &str = "trust.compatibility-mode-notice";
 
-/// Whether a workbook opened from an old binary format (.xls) shows the Compatibility Mode information bar under the ribbon.
+/// Whether opening an old-format file shows the yellow Compatibility Mode information bar under the ribbon
+/// (Word .doc / .docx in compatibility mode, Excel .xls, PowerPoint .ppt/.pps/.pot).
 pub fn compatibility_mode_notice_enabled() -> bool {
     crate::settings::get(COMPAT_MODE_NOTICE_KEY).as_deref() != Some("0")
 }
 
-/// The checkbox of the spreadsheet page: on by default (modification for the boss: turn the .xls Compatibility Mode bar off).
+/// The checkbox of the Trust Center page: on by default (turn the Compatibility Mode notice bar off).
 pub(crate) static COMPAT_MODE_NOTICE: crate::chrome::binding::SettingKey<bool> = crate::chrome::binding::SettingKey::new(COMPAT_MODE_NOTICE_KEY, || true);
 
 /// The keys of the spreadsheet page, as values of the settings window (K0148 item 17): what is kept and what is read stay as they were.
@@ -803,9 +805,6 @@ impl BaseEditor {
         let (csv_current, csv_entries) = font_setting_menu(CSV_FONT_KEY, "settings-csv-font", "settings-csv-font-default", text("settings.spreadsheet.csv-font-default"), String::new());
         v_flex()
             .gap_2()
-            .child(section_heading(text("settings.spreadsheet.compatibility")))
-            .child(settings_checkbox("settings-compat-mode-notice", text("settings.spreadsheet.compat-mode-notice"), Binding::setting(&COMPAT_MODE_NOTICE), cx))
-            .child(panel_note(text("settings.spreadsheet.compat-mode-notice-note")))
             .child(dropdown_row(text("settings.spreadsheet.formula-bar-font"), FontDropdown::new("settings-formula-bar-font", &current, entries, 0, &cx.weak_entity()).fill_width()))
             .child(panel_note(text("settings.spreadsheet.formula-bar-font-note")))
             .child(section_heading(text("settings.spreadsheet.csv")))
@@ -979,12 +978,15 @@ impl BaseEditor {
         }
     }
 
-    /// セキュリティ センター.
+    /// セキュリティ センター (Trust Center): the links warning, the Compatibility Mode notice bar, and macros.
     fn settings_trust(&self, cx: &mut Context<Self>) -> Div {
         v_flex()
             .gap_2()
             .child(settings_checkbox("settings-links-warning", text("settings.trust.links-warning"), Binding::saved_by(|_| links_warning_enabled(), |on, _| crate::settings::set(LINKS_WARNING_KEY, if on { "1" } else { "0" })), cx))
             .child(panel_note(text("settings.trust.links-note")))
+            .child(div().mt_2().child(section_heading(text("settings.trust.compatibility"))))
+            .child(settings_checkbox("settings-compat-mode-notice", text("settings.trust.compat-mode-notice"), Binding::setting(&COMPAT_MODE_NOTICE), cx))
+            .child(panel_note(text("settings.trust.compat-mode-notice-note")))
             .child(div().mt_2().child(section_heading(text("settings.trust.macros"))))
             .child(panel_note(text("settings.trust.macros-note")))
     }

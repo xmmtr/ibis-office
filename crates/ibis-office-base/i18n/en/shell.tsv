@@ -796,6 +796,9 @@ settings.save.note	The AutoRecover location and the backup format and location a
 settings.save.web	In the browser, the browser keeps what you save.
 settings.trust.links-warning	Show a warning bar when I open a workbook that links to other workbooks
 settings.trust.links-note	The values of the links stay as last saved. Update them with the bar or with Data > Workbook Links.
+settings.trust.compatibility	Compatibility Mode
+settings.trust.compat-mode-notice	Show the Compatibility Mode bar when opening old-format files
+settings.trust.compat-mode-notice-note	On (default): files in an old format (Word 97-2003 or compatibility-mode documents .doc/.docx, Excel 97-2003 workbooks .xls, PowerPoint 97-2003 presentations .ppt/.pps/.pot) show the yellow Compatibility Mode bar under the ribbon. Off: the bar is not shown. This does not change how files are saved.
 settings.trust.macros	Macros
 settings.trust.macros-note	VBA macros are not run. A file with macros (.xlsm and the like) is saved with its macros as they are.
 settings.qat.note	Choose the commands to put in the title row above the toolbar, beside undo and redo. The same for the three formats; a command a document does not have is not shown in it.
@@ -1206,9 +1209,6 @@ shell.find.next-tip	Next
 shell.find.all-tip	Find All
 shell.find.with-key	{name} ({key})
 settings.spreadsheet	Spreadsheet
-settings.spreadsheet.compatibility	Compatibility Mode
-settings.spreadsheet.compat-mode-notice	Show the Compatibility Mode bar when opening .xls workbooks
-settings.spreadsheet.compat-mode-notice-note	On (default): a workbook opened in the old binary format (.xls) shows the yellow Compatibility Mode bar under the ribbon. Off: the bar is not shown. This does not change how the workbook is saved.
 settings.spreadsheet.formula-bar-font	Formula bar font for letters and digits
 settings.spreadsheet.formula-bar-font-note	The font for letters and digits in the formula bar, for example one that tells a full stop from a comma. Characters the chosen font lacks, such as Japanese, are shown in the usual font.
 settings.spreadsheet.formula-bar-font-default	Default (the app font)

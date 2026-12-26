@@ -796,6 +796,9 @@ settings.save.note	自动恢复位置以及备份的格式和位置，请在“�
 settings.save.web	在浏览器中，由浏览器保留您保存的内容。
 settings.trust.links-warning	打开链接到其他工作簿的工作簿时显示警告栏
 settings.trust.links-note	链接的值保持上次保存时的状态。可通过警告栏或“数据”>“工作簿链接”更新。
+settings.trust.compatibility	兼容模式
+settings.trust.compat-mode-notice	打开旧格式文件时显示兼容模式提示栏
+settings.trust.compat-mode-notice-note	开启（默认）：打开旧格式文件（Word 97-2003 或兼容模式的 .doc/.docx 文档、Excel 97-2003 的 .xls 工作簿、PowerPoint 97-2003 的 .ppt/.pps/.pot 演示文稿）时，在功能区下方显示黄色兼容模式提示栏。关闭：不再显示该提示栏。此选项不影响保存时的格式处理。
 settings.trust.macros	宏
 settings.trust.macros-note	不运行 VBA 宏。含宏的文件（.xlsm 等）将按原样保留宏并保存。
 settings.qat.note	选择要放在工具栏上方标题行、撤销和恢复旁边的命令。三种格式通用；文档中没有的命令不会显示。
@@ -1204,9 +1207,6 @@ shell.find.next-tip	下一个
 shell.find.all-tip	查找全部
 shell.find.with-key	{name} ({key})
 settings.spreadsheet	电子表格
-settings.spreadsheet.compatibility	兼容模式
-settings.spreadsheet.compat-mode-notice	打开 .xls 工作簿时显示兼容模式提示栏
-settings.spreadsheet.compat-mode-notice-note	开启（默认）：以旧格式（.xls）打开工作簿时，在功能区下方显示黄色兼容模式提示栏。关闭：不再显示该提示栏。此选项不影响保存时的格式处理。
 settings.spreadsheet.formula-bar-font	编辑栏中字母和数字的字体
 settings.spreadsheet.formula-bar-font-note	编辑栏中字母和数字使用的字体，例如能区分句号和逗号的字体。所选字体中没有的字符（如日文）将以常用字体显示。
 settings.spreadsheet.formula-bar-font-default	默认（应用字体）

@@ -794,6 +794,9 @@ settings.save.note	自動回復の場所や、バックアップの形式・場�
 settings.save.web	Web 版では、ブラウザーが保存を管理します。
 settings.trust.links-warning	他のブックへのリンクがあるブックを開いたとき、警告のバーを表示する
 settings.trust.links-note	リンクの値は最後に保存されたままです。バーの「値を更新」か、データ > ブックのリンクで更新します。
+settings.trust.compatibility	互換モード
+settings.trust.compat-mode-notice	旧形式のファイルを開いたとき、互換モードのバーを表示する
+settings.trust.compat-mode-notice-note	オン（既定）：旧形式のファイル（Word 97-2003 または互換モードの文書 .doc/.docx、Excel 97-2003 のブック .xls、PowerPoint 97-2003 のプレゼンテーション .ppt/.pps/.pot）を開くと、リボンの下に黄色い互換モードのバーを表示します。オフ：バーを表示しません。保存時の扱いは変わりません。
 settings.trust.macros	マクロ
 settings.trust.macros-note	VBA マクロは実行しません。マクロを含むファイル（.xlsm など）は、マクロをそのまま残して保存します。
 settings.qat.note	ツール バーの上のタイトル行（元に戻す・やり直しの隣）に置くコマンドを選びます。3 つの形式で共通です。開いている文書にないコマンドは、その文書では表示されません。
@@ -1202,9 +1205,6 @@ shell.find.next-tip	次へ
 shell.find.all-tip	すべて検索
 shell.find.with-key	{name}（{key}）
 settings.spreadsheet	スプレッドシート
-settings.spreadsheet.compatibility	互換モード
-settings.spreadsheet.compat-mode-notice	旧形式（.xls）のブックを開いたとき、互換モードのバーを表示する
-settings.spreadsheet.compat-mode-notice-note	オン（既定）：旧形式（.xls）のブックを開くと、リボンの下に黄色い互換モードのバーを表示します。オフ：バーを表示しません。保存時の扱いは変わりません。
 settings.spreadsheet.formula-bar-font	数式バーの英数フォント
 settings.spreadsheet.formula-bar-font-note	数式バーの英数字に使うフォントです。半角の「．」と「，」を見分けやすい書体を選べます。選んだ書体に無い文字（日本語など）は、今までの書体で表示します。
 settings.spreadsheet.formula-bar-font-default	既定（アプリの書体）

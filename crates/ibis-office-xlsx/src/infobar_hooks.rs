@@ -18,7 +18,7 @@ impl BaseEditor {
             Some(InfoBarKind::MarkAsFinal)
         } else if self.opened_from_legacy && !self.read_only && crate::shell::settings_dialog::compatibility_mode_notice_enabled() {
             // An old .xls: same rule as the document screen's compatibility bar (no bar under `?view=1`); the
-            // Compatibility Mode notice can also be turned off in Settings > Spreadsheet.
+            // Compatibility Mode notice can also be turned off in Settings > Trust Center.
             Some(InfoBarKind::LegacyFormat)
         } else {
             None

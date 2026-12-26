@@ -796,6 +796,9 @@ settings.save.note	自動回復位置以及備份的格式與位置，位於「�
 settings.save.web	在瀏覽器中，由瀏覽器保存您儲存的內容。
 settings.trust.links-warning	開啟連結到其他活頁簿的活頁簿時顯示警告列
 settings.trust.links-note	連結的值會維持上次儲存時的狀態。可以用警告列或「資料 > 活頁簿連結」更新。
+settings.trust.compatibility	相容模式
+settings.trust.compat-mode-notice	開啟舊格式檔案時顯示相容模式提示列
+settings.trust.compat-mode-notice-note	開啟（預設）：開啟舊格式檔案（Word 97-2003 或相容模式的 .doc/.docx 文件、Excel 97-2003 的 .xls 活頁簿、PowerPoint 97-2003 的 .ppt/.pps/.pot 簡報）時，在功能區下方顯示黃色相容模式提示列。關閉：不再顯示該提示列。此選項不影響儲存時的格式處理。
 settings.trust.macros	巨集
 settings.trust.macros-note	不會執行 VBA 巨集。含有巨集的檔案（.xlsm 等）會連同巨集原樣儲存。
 settings.qat.note	選擇要放在工具列上方標題列、復原與取消復原旁的命令。三種格式通用；文件沒有的命令不會顯示。
@@ -1204,9 +1207,6 @@ shell.find.next-tip	下一個
 shell.find.all-tip	全部尋找
 shell.find.with-key	{name} ({key})
 settings.spreadsheet	試算表
-settings.spreadsheet.compatibility	相容模式
-settings.spreadsheet.compat-mode-notice	開啟 .xls 活頁簿時顯示相容模式提示列
-settings.spreadsheet.compat-mode-notice-note	開啟（預設）：以舊格式（.xls）開啟活頁簿時，在功能區下方顯示黃色相容模式提示列。關閉：不再顯示該提示列。此選項不影響儲存時的格式處理。
 settings.spreadsheet.formula-bar-font	編輯列的字母與數字字型
 settings.spreadsheet.formula-bar-font-note	編輯列中字母與數字使用的字型，例如能區分句號與逗號的字型。所選字型沒有的字元（如日文）會以一般字型顯示。
 settings.spreadsheet.formula-bar-font-default	預設（應用程式字型）
