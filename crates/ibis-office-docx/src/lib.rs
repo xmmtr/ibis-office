@@ -1770,109 +1770,87 @@ impl FormatEditor for Document {
                     }
                 }
                 NavigationTab::Pages => {
-                    let total_pages = editor.page_sizes().len().max(1);
+                    let page_sizes = editor.page_sizes();
+                    let total_pages = page_sizes.len().max(1);
                     let current_page = editor.visible_page().min(total_pages - 1);
-                    let last_page = total_pages - 1;
                     let pages_scroll = editor.doc_state().map(|s| s.nav_pages_scroll.clone()).unwrap_or_default();
-                    let nav_step = |id: &'static str, glyph: &'static str, target: usize| {
-                        div()
-                            .id(id)
-                            .flex_none()
-                            .px(px(7.))
-                            .py(px(3.))
-                            .rounded_md()
-                            .border_1()
-                            .border_color(rgb(0xdddddd))
-                            .bg(rgb(0xffffff))
-                            .hover(|s| s.bg(rgb(0xe8f0fe)).border_color(rgb(0x1a73e8)))
-                            .cursor_pointer()
-                            .text_size(px(12.))
-                            .child(glyph)
-                            .on_click(cx.listener(move |this, _, _, cx| {
-                                let target = target.min(last_page);
-                                if let Some(state) = this.doc_state_mut() {
-                                    state.nav_pages_scroll.scroll_to_item(target);
-                                }
-                                this.scroll_to_page(target, cx);
-                            }))
-                    };
-                    let controls = div()
-                        .flex()
-                        .flex_row()
-                        .items_center()
-                        .justify_between()
-                        .gap_1()
-                        .px(px(12.))
-                        .pb(px(6.))
-                        .child(nav_step("nav-page-first", "⏮", 0))
-                        .child(nav_step("nav-page-prev", "◀", current_page.saturating_sub(1)))
-                        .child(
-                            div()
-                                .flex_none()
-                                .text_size(px(12.))
-                                .text_color(rgb(0x666666))
-                                .child(SharedString::from(format!("{} / {}", current_page + 1, total_pages)))
-                        )
-                        .child(nav_step("nav-page-next", "▶", (current_page + 1).min(last_page)))
-                        .child(nav_step("nav-page-last", "⏭", last_page));
+                    let flow_doc = editor.flow().cloned();
+                    let resources = &editor.resources;
+                    let thumb_w = 192.0_f32;
                     let page_cards: Vec<AnyElement> = (0..total_pages)
                         .map(|page_idx| {
-                            let label = crate::shell::i18n::format("_docx.page-page", &[("page", &(page_idx + 1))]);
+                            let size = page_sizes.get(page_idx).copied().unwrap_or_default();
+                            let page_w = size.width.max(1);
+                            let page_h = size.height.max(1);
+                            let thumb_h = (thumb_w * page_h as f32 / page_w as f32).clamp(80.0, 420.0);
+                            let scale = thumb_w / page_w as f32;
                             let active = page_idx == current_page;
+                            let border = if active { rgb(0x1a73e8) } else { rgb(0xd4d4d4) };
+                            let label_color = if active { rgb(0x1a73e8) } else { rgb(0x666666) };
+                            let preview = flow_doc.as_ref().map(|doc| {
+                                let frame = ibis_doc_model::EmuRect::new(0, 0, page_w, page_h);
+                                crate::page_view::page_element(doc, page_idx, frame, scale, resources)
+                            });
                             div()
                                 .id(("nav-page", page_idx))
                                 .flex_none()
                                 .mx(px(12.))
                                 .my(px(4.))
-                                .p(px(8.))
-                                .rounded_md()
-                                .border_1()
-                                .border_color(if active { rgb(0x1a73e8) } else { rgb(0xdddddd) })
-                                .bg(if active { rgb(0xe8f0fe) } else { rgb(0xffffff) })
-                                .hover(|s| s.bg(rgb(0xf5f5f5)).border_color(rgb(0x1a73e8)))
-                                .cursor_pointer()
                                 .flex()
                                 .flex_col()
-                                .gap_1()
-                                .child(
-                                    div()
-                                        .text_size(px(12.))
-                                        .font_weight(FontWeight::MEDIUM)
-                                        .child(label)
-                                )
+                                .items_center()
+                                .cursor_pointer()
                                 .on_click(cx.listener(move |this, _, _, cx| {
                                     if let Some(state) = this.doc_state_mut() {
                                         state.nav_pages_scroll.scroll_to_item(page_idx);
                                     }
                                     this.scroll_to_page(page_idx, cx);
                                 }))
+                                .child(
+                                    div()
+                                        .w(px(thumb_w + 4.0))
+                                        .h(px(thumb_h + 4.0))
+                                        .p(px(2.))
+                                        .border_2()
+                                        .border_color(border)
+                                        .bg(rgb(0xffffff))
+                                        .overflow_hidden()
+                                        .hover(|s| s.border_color(rgb(0x1a73e8)))
+                                        .child(
+                                            div()
+                                                .w(px(thumb_w))
+                                                .h(px(thumb_h))
+                                                .overflow_hidden()
+                                                .bg(rgb(0xffffff))
+                                                .children(preview)
+                                        )
+                                )
+                                .child(
+                                    div()
+                                        .mt(px(3.))
+                                        .text_size(px(11.))
+                                        .text_color(label_color)
+                                        .child(SharedString::from((page_idx + 1).to_string()))
+                                )
                                 .into_any_element()
                         })
                         .collect();
                     div()
-                        .flex()
-                        .flex_col()
+                        .relative()
+                        .w_full()
                         .flex_1()
                         .min_h_0()
-                        .child(controls)
                         .child(
                             div()
-                                .relative()
-                                .w_full()
-                                .flex_1()
-                                .min_h_0()
-                                .child(
-                                    div()
-                                        .id("nav-page-list")
-                                        .flex()
-                                        .flex_col()
-                                        .size_full()
-                                        .overflow_y_scroll()
-                                        .track_scroll(&pages_scroll)
-                                        .children(page_cards)
-                                )
-                                .vertical_scrollbar(&pages_scroll)
+                                .id("nav-page-list")
+                                .flex()
+                                .flex_col()
+                                .size_full()
+                                .overflow_y_scroll()
+                                .track_scroll(&pages_scroll)
+                                .children(page_cards)
                         )
+                        .vertical_scrollbar(&pages_scroll)
                         .into_any_element()
                 }
                 NavigationTab::Results => {
