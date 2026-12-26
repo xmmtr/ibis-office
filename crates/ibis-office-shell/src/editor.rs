@@ -4204,15 +4204,18 @@ impl BaseEditor {
 
         use crate::chrome::{ActionButtonKind, ActionDefinition, action_bar};
         // The shared message box and action bar: the buttons get their Alt access keys there (shell/access_key.rs).
-        // The order is 保存, キャンセル, 保存しない (user decision 2026-11-12): 保存 is the primary button (Enter presses it,
-        // shell/dialog.rs `dialog_key`), and 保存しない, which loses the changes, is the destructive (red) one.
+        // The order is 保存, 保存しない, キャンセル (boss request 2026-12-26, WPS's arrangement): 保存 is the primary button (Enter presses it),
+        // 保存しない, which loses the changes, keeps its destructive (red) style; キャンセル stays last so Esc presses it.
+        // The buttons sit at the right edge (not centred) at WPS-like size (shell/chrome/action_bar.rs `prominent_buttons`).
         let actions = action_bar()
             .action(ActionDefinition::new("save-confirm-save", crate::i18n::text("_shell.save"), ActionButtonKind::Primary)
                 .on_click(cx.listener(|this, _, window, cx| this.confirm_save_and_close(window, cx))))
+            .action(ActionDefinition::new("save-confirm-discard", crate::i18n::text("fix.editor.don-t-save"), ActionButtonKind::Destructive)
+                .on_click(cx.listener(|this, _, window, cx| this.confirm_discard_and_close(window, cx))))
             .action(ActionDefinition::new("save-confirm-cancel", crate::i18n::text("_shell.cancel"), ActionButtonKind::Normal)
                 .on_click(cx.listener(|this, _, _, cx| this.close_save_confirm_dialog(cx))))
-            .action(ActionDefinition::new("save-confirm-discard", crate::i18n::text("fix.editor.don-t-save"), ActionButtonKind::Destructive)
-                .on_click(cx.listener(|this, _, window, cx| this.confirm_discard_and_close(window, cx))));
+            .justify_end()
+            .prominent_buttons();
         super::message_box::message_box("save-confirm-dialog-backdrop", name.into(), message, actions, &self.msgbox, true, cx)
     }
 

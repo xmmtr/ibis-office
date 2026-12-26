@@ -81,11 +81,16 @@ impl ActionDefinition {
     pub fn on_bounds(mut self, observer: impl Fn(Bounds<Pixels>, &mut Window, &mut App) + 'static) -> Self {
         self.observers.push(Rc::new(observer)); self
     }
-    fn render(self, cx: &App, access: &crate::access_key::Resolved) -> AnyElement {
+    fn render(self, cx: &App, access: &crate::access_key::Resolved, prominent: bool) -> AnyElement {
         #[cfg(any(all(feature = "scenarios", any(target_os = "macos", target_os = "linux", windows)), all(feature = "web-test", target_family = "wasm")))]
         crate::scenario::button_probe::record_label(&self.id, access.text.as_ref());
         let mut button = styled_action_button(self.id, ActionButtonStyle { kind: self.kind }, Some(cx))
             .small();
+        if prominent {
+            // The save-changes prompt's buttons: WPS-like size (taller, roomier padding, a minimum width for short labels).
+            let height = prominent_button_height();
+            button = button.h(px(height)).min_h(px(height)).max_h(px(height)).min_w(px(68.)).px(px(16.));
+        }
         // The access letter is underlined by the bar (shell/access_key.rs); without one it is the plain label.
         button = if access.underline.is_some() {
             button.accessibility_label(access.text.clone()).child(crate::access_key::label_element(access))
@@ -110,10 +115,12 @@ pub struct ActionBar {
     definitions: Vec<ActionDefinition>,
     align_end: bool,
     nowrap: bool,
+    /// The main buttons at the larger WPS-like size (the save-changes prompt).
+    prominent: bool,
     scope: crate::access_key::Scope,
 }
 impl ActionBar {
-    pub(super) fn new() -> Self { Self { definitions: Vec::new(), align_end: false, nowrap: false, scope: crate::access_key::Scope::Dialog } }
+    pub(super) fn new() -> Self { Self { definitions: Vec::new(), align_end: false, nowrap: false, prominent: false, scope: crate::access_key::Scope::Dialog } }
     /// Which layer owns the Alt access keys of this bar (default: a dialog). A message box says `MessageBox`,
     /// a pane footer `Off`. Nothing else about the keys is a screen's business (shell/access_key.rs).
     pub(crate) fn access_scope(mut self, scope: crate::access_key::Scope) -> Self { self.scope = scope; self }
@@ -143,6 +150,8 @@ impl ActionBar {
     pub fn into_definitions(self) -> Vec<ActionDefinition> { self.definitions }
     pub fn justify_end(mut self) -> Self { self.align_end = true; self }
     pub fn flex_nowrap(mut self) -> Self { self.nowrap = true; self }
+    /// Draw the buttons at the larger WPS-like size and spacing (the save-changes prompt).
+    pub fn prominent_buttons(mut self) -> Self { self.prominent = true; self }
 
     // -----------------------------------------------------------------------
     // K0221 typed dialog & panel action bars (R1-R10, D1-D5).
@@ -351,11 +360,13 @@ impl RenderOnce for ActionBar {
                 if let Some(key) = r.key { crate::access_key::register(window, self.scope, key, d.click.clone().filter(|_| !d.disabled)); }
             }
         }
-        h_flex().w_full().flex_none().justify_center().items_center().flex_wrap().gap_2()
+        let gap = if self.prominent { px(12.) } else { px(8.) };
+        let pad_x = if self.prominent { px(24.) } else { px(12.) };
+        h_flex().w_full().flex_none().justify_center().items_center().flex_wrap().gap(gap)
             .when(self.align_end, |row| row.justify_end())
             .when(self.nowrap, |row| row.flex_nowrap())
-            .px(px(12.)).py_0().bg(rgb(0xffffff))
-            .children(self.definitions.into_iter().zip(resolved).map(|(definition, access)| definition.render(cx, &access)))
+            .px(pad_x).py_0().bg(rgb(0xffffff))
+            .children(self.definitions.into_iter().zip(resolved).map(|(definition, access)| definition.render(cx, &access, self.prominent)))
     }
 }
 
