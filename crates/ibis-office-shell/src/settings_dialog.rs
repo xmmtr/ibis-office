@@ -483,6 +483,19 @@ pub const LIMITED_GRID_KEY: &str = "xlsx.grid.limited";
 /// Whether opening a CSV or TSV reads each field as Excel would (a date, a number, a formula; K0149): `1` for yes, anything else (the default) keeps every field as the text it is in the file.
 pub const CSV_EXCEL_COMPAT_KEY: &str = "xlsx.csv.excel-compat";
 
+/// The key of the Compatibility Mode information bar for old-format files: `0` hides the bar (it is shown by default).
+/// Lives in Settings > Trust Center. (Was `xlsx.compatibility-mode-notice` before it covered every old format.)
+pub const COMPAT_MODE_NOTICE_KEY: &str = "trust.compatibility-mode-notice";
+
+/// Whether opening an old-format file shows the yellow Compatibility Mode information bar under the ribbon
+/// (Word .doc / .docx in compatibility mode, Excel .xls, PowerPoint .ppt/.pps/.pot).
+pub fn compatibility_mode_notice_enabled() -> bool {
+    crate::settings::get(COMPAT_MODE_NOTICE_KEY).as_deref() != Some("0")
+}
+
+/// The checkbox of the Trust Center page: on by default (turn the Compatibility Mode notice bar off).
+pub(crate) static COMPAT_MODE_NOTICE: crate::chrome::binding::SettingKey<bool> = crate::chrome::binding::SettingKey::new(COMPAT_MODE_NOTICE_KEY, || true);
+
 /// The keys of the spreadsheet page, as values of the settings window (K0148 item 17): what is kept and what is read stay as they were.
 pub(crate) static CSV_FONT_SIZE: crate::chrome::binding::SettingKey<f32> = crate::chrome::binding::SettingKey::new(CSV_FONT_SIZE_KEY, || CSV_FONT_SIZE_DEFAULT).valid(|v| v.is_finite()).normalized(|v| v.clamp(CSV_FONT_SIZE_RANGE.0, CSV_FONT_SIZE_RANGE.1));
 pub(crate) static CSV_EXCEL_COMPAT: crate::chrome::binding::SettingKey<bool> = crate::chrome::binding::SettingKey::new(CSV_EXCEL_COMPAT_KEY, || false);
@@ -1131,6 +1144,9 @@ impl BaseEditor {
             .gap_2()
             .child(settings_checkbox("settings-links-warning", text("settings.trust.links-warning"), Binding::saved_by(|_| links_warning_enabled(), |on, _| crate::settings::set(LINKS_WARNING_KEY, if on { "1" } else { "0" })), cx))
             .child(panel_note(text("settings.trust.links-note")))
+            .child(div().mt_2().child(section_heading(text("settings.trust.compatibility"))))
+            .child(settings_checkbox("settings-compat-mode-notice", text("settings.trust.compat-mode-notice"), Binding::setting(&COMPAT_MODE_NOTICE), cx))
+            .child(panel_note(text("settings.trust.compat-mode-notice-note")))
             .child(div().mt_2().child(section_heading(text("settings.trust.macros"))))
             .child(panel_note(macros_note()))
             .children(RECORD_IS_READ.then(|| control_row(

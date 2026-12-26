@@ -17,8 +17,9 @@ impl BaseEditor {
         // The spreadsheet screen: marked as final (`_MarkAsFinal` of docProps/custom.xml).
         if self.is_xlsx_mark_as_final() {
             Some(InfoBarKind::MarkAsFinal)
-        } else if self.opened_from_legacy && !self.read_only {
-            // An old .xls: same rule as the document screen's compatibility bar (no bar under `?view=1`).
+        } else if self.opened_from_legacy && !self.read_only && crate::shell::settings_dialog::compatibility_mode_notice_enabled() {
+            // An old .xls: same rule as the document screen's compatibility bar (no bar under `?view=1`); the
+            // Compatibility Mode notice can also be turned off in Settings > Trust Center.
             Some(InfoBarKind::LegacyFormat)
         } else if self.sheet_state().is_some_and(|st| st.vba_external_adodb_pending.is_some() && !st.vba_external_adodb_approved) {
             // D2: an external ADODB connection attempted by a macro awaits explicit user opt-in.

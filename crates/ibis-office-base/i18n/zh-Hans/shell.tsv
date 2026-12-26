@@ -815,6 +815,9 @@ settings.save.note	自动恢复位置以及备份的格式和位置，请在“�
 settings.save.web	在浏览器中，由浏览器保留您保存的内容。
 settings.trust.links-warning	打开链接到其他工作簿的工作簿时显示警告栏
 settings.trust.links-note	链接的值保持上次保存时的状态。可通过警告栏或“数据”>“工作簿链接”更新。
+settings.trust.compatibility	兼容模式
+settings.trust.compat-mode-notice	打开旧格式文件时显示兼容模式提示栏
+settings.trust.compat-mode-notice-note	开启（默认）：打开旧格式文件（Word 97-2003 或兼容模式的 .doc/.docx 文档、Excel 97-2003 的 .xls 工作簿、PowerPoint 97-2003 的 .ppt/.pps/.pot 演示文稿）时，在功能区下方显示黄色兼容模式提示栏。关闭：不再显示该提示栏。此选项不影响保存时的格式处理。
 settings.trust.macros	宏
 settings.trust.macros-note	不运行 VBA 宏。含宏的文件（.xlsm 等）将按原样保留宏并保存。
 settings.trust.macros-note-desktop	仅打开工作簿不会运行其中的 VBA 宏。只有您在警告栏上点击了“{enable}”的工作簿，其中的宏才会运行。文档和演示文稿中的宏不会运行。所有文件都将按原样保留宏并保存。

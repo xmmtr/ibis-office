@@ -815,6 +815,9 @@ settings.save.note	The AutoRecover location and the backup format and location a
 settings.save.web	In the browser, the browser keeps what you save.
 settings.trust.links-warning	Show a warning bar when I open a workbook that links to other workbooks
 settings.trust.links-note	The values of the links stay as last saved. Update them with the bar or with Data > Workbook Links.
+settings.trust.compatibility	Compatibility Mode
+settings.trust.compat-mode-notice	Show the Compatibility Mode bar when opening old-format files
+settings.trust.compat-mode-notice-note	On (default): files in an old format (Word 97-2003 or compatibility-mode documents .doc/.docx, Excel 97-2003 workbooks .xls, PowerPoint 97-2003 presentations .ppt/.pps/.pot) show the yellow Compatibility Mode bar under the ribbon. Off: the bar is not shown. This does not change how files are saved.
 settings.trust.macros	Macros
 settings.trust.macros-note	VBA macros are not run. A file with macros (.xlsm and the like) is saved with its macros as they are.
 settings.trust.macros-note-desktop	Opening a workbook does not run its VBA macros. Only the macros of a workbook whose “{enable}” you pressed on the warning bar run. Macros in documents and presentations are not run. Every file is saved with its macros as they are.

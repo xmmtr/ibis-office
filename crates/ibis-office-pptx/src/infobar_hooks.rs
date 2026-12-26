@@ -16,8 +16,9 @@ impl BaseEditor {
     pub(crate) fn pptx_infobar_kind(&self) -> Option<InfoBarKind> {
         if self.is_pptx_mark_as_final() {
             Some(InfoBarKind::MarkAsFinal)
-        } else if self.opened_from_legacy && !self.read_only {
-            // An old .ppt: same rule as the document screen's compatibility bar (no bar under `?view=1`).
+        } else if self.opened_from_legacy && !self.read_only && crate::shell::settings_dialog::compatibility_mode_notice_enabled() {
+            // An old .ppt: same rule as the document screen's compatibility bar (no bar under `?view=1`); the
+            // Compatibility Mode notice can also be turned off in Settings > Trust Center.
             Some(InfoBarKind::LegacyFormat)
         } else {
             None

@@ -30,8 +30,9 @@ impl BaseEditor {
             // `?view=1` / `--read-only` is the viewer's own choice, not the file's setting, so no
             // "switch to editing" bar (#72). The rule is here for every screen.
             Some(InfoBarKind::Viewing)
-        } else if self.is_docx_compatibility_mode() && !self.read_only {
+        } else if self.is_docx_compatibility_mode() && !self.read_only && crate::shell::settings_dialog::compatibility_mode_notice_enabled() {
             // Same as the viewing bar: `?view=1` is an embedded read-only view, so no "convert" bar (#139).
+            // The Compatibility Mode notice can also be turned off in Settings > Trust Center.
             Some(InfoBarKind::Compatibility)
         } else {
             None

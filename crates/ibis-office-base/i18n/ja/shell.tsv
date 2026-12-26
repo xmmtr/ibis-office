@@ -813,6 +813,9 @@ settings.save.note	自動回復の場所や、バックアップの形式・場�
 settings.save.web	Web 版では、ブラウザーが保存を管理します。
 settings.trust.links-warning	他のブックへのリンクがあるブックを開いたとき、警告のバーを表示する
 settings.trust.links-note	リンクの値は最後に保存されたままです。バーの「値を更新」か、データ > ブックのリンクで更新します。
+settings.trust.compatibility	互換モード
+settings.trust.compat-mode-notice	旧形式のファイルを開いたとき、互換モードのバーを表示する
+settings.trust.compat-mode-notice-note	オン（既定）：旧形式のファイル（Word 97-2003 または互換モードの文書 .doc/.docx、Excel 97-2003 のブック .xls、PowerPoint 97-2003 のプレゼンテーション .ppt/.pps/.pot）を開くと、リボンの下に黄色い互換モードのバーを表示します。オフ：バーを表示しません。保存時の扱いは変わりません。
 settings.trust.macros	マクロ
 settings.trust.macros-note	VBA マクロは実行しません。マクロを含むファイル（.xlsm など）は、マクロをそのまま残して保存します。
 settings.trust.macros-note-desktop	ブックを開いただけでは、VBA マクロは動きません。警告のバーの「{enable}」を押したブックのマクロだけが動きます。文書とプレゼンテーションのマクロは実行しません。どのファイルのマクロも、そのまま残して保存します。

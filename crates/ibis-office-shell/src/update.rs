@@ -53,8 +53,9 @@ use crate::{i18n, settings};
 
 /// This build's version (version.txt's line for this platform at build time).
 const CURRENT: &str = env!("IBIS_VERSION");
-const VERSION_URL: &str = "https://raw.githubusercontent.com/ibisjp/ibis-office/main/version.txt";
-const RELEASES_URL: &str = "https://github.com/ibisjp/ibis-office/releases";
+// Update source (modification for the boss): the boss's own fork instead of upstream ibisjp/ibis-office.
+const VERSION_URL: &str = "https://raw.githubusercontent.com/xmmtr/ibis-office/main/version.txt";
+const RELEASES_URL: &str = "https://github.com/xmmtr/ibis-office/releases";
 /// Attempts at one version after which no more offers are made.
 const MAX_ATTEMPTS: u32 = 2;
 /// ibis inc.'s Apple developer team.
@@ -830,7 +831,7 @@ fn zip_names(version: &str) -> Vec<String> {
 fn zip_url(name: &str, version: &str) -> String {
     match env("IBIS_UPDATE_URL_BASE") {
         Some(base) => format!("{}/{name}", base.trim_end_matches('/')),
-        None => format!("https://github.com/ibisjp/ibis-office/releases/download/v{version}/{name}"),
+        None => format!("https://github.com/xmmtr/ibis-office/releases/download/v{version}/{name}"),
     }
 }
 

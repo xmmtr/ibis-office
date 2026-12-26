@@ -270,6 +270,7 @@ pub const LEGACY_KEYS: &[(&str, &str)] = &[
     ("docx.default.theme-fonts", "docx.default.theme_fonts"),
     ("docx.building-blocks.library", "docx.building_blocks.library"),
     ("xlsx.formula-bar.font", "sheet.formula-bar-font"),
+    ("trust.compatibility-mode-notice", "xlsx.compatibility-mode-notice"),
     ("app.check-updates", "check-updates"),
     ("app.update-attempt", "update-attempt"),
     ("app.language", "language"),

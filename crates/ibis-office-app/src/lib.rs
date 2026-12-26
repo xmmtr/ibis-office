@@ -1874,17 +1874,10 @@ pub fn run_native() {
             // Look for a newer version in the background (not in the timing runs).
             if !quit_after_first_frame {
                 crate::shell::update::start(cx);
-                // The fonts that can be downloaded, asked about at the first start of a version (セットアップ).
-                // Suppressed automatically for `--no-font-prompt`, `--slide`, and `--background` (K0220).
-                crate::shell::font_setup_dialog::start_with_options(
-                    crate::shell::font_setup_dialog::StartupPromptOptions {
-                        no_font_prompt,
-                        has_slide: slide.is_some(),
-                        background,
-                        quit_after_first_frame,
-                    },
-                    cx,
-                );
+                // The automatic check of the online font list at startup is off (modification for the boss):
+                // it fetched the upstream ibisjp/ibis-office list and could open the font setup dialog by itself.
+                // Help > Setup still opens the dialog and reads the list when the user asks for it.
+                let _ = (&no_font_prompt, &background);
                 // The file associations of the table (設定 > 拡張子の関連付け), made in the background (K0114).
                 #[cfg(windows)]
                 crate::shell::settings_associations::start_sync(auto_register);
@@ -2572,8 +2565,8 @@ mod web {
             if let Some(kind) = blank {
                 crate::shell::app::new_file_in_page(kind, cx);
             }
-            // The fonts that can be downloaded, asked about at the first start of a version (セットアップ).
-            crate::shell::font_setup_dialog::start(cx);
+            // The automatic check of the online font list at startup is off (modification for the boss; was `font_setup_dialog::start(cx)`).
+            // Help > Setup still opens the dialog and reads the list when the user asks for it.
             // The fonts downloaded with セットアップ (kept in the browser's IndexedDB) are read behind the first drawing, not before it (#157).
             crate::shell::web::load_downloaded_fonts_in_background(cx);
             // The full edition of the variant dictionary kept there too (GitHub issue #257).

@@ -3456,6 +3456,11 @@ pub const TOOLBAR_ICON_SIZE: f32 = 20.;
 pub fn button_height() -> f32 {
     ibis_office_base::touch_mode::control_height(BUTTON_HEIGHT)
 }
+/// The height of a confirmation box's main buttons (the save-changes prompt): WPS-like 36 px with a mouse, scaled with fingers.
+pub(crate) const PROMINENT_BUTTON_HEIGHT: f32 = 36.;
+pub(crate) fn prominent_button_height() -> f32 {
+    ibis_office_base::touch_mode::control_height(PROMINENT_BUTTON_HEIGHT)
+}
 /// The height of the title row: 36 with a mouse; scaled by `touch_mode::control_size` with fingers (`K0267` / `b3_01_10_11` single source).
 pub(crate) fn title_row_height() -> f32 {
     ibis_office_base::touch_mode::control_size(36.)

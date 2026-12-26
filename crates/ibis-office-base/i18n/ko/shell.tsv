@@ -815,6 +815,9 @@ settings.save.note	자동 복구 위치와 백업 형식 및 위치는 파일 �
 settings.save.web	웹 브라우저에서는 브라우저가 저장한 내용을 보관합니다.
 settings.trust.links-warning	다른 통합 문서에 연결된 통합 문서를 열 때 경고 표시줄 표시
 settings.trust.links-note	연결된 값은 마지막으로 저장한 상태 그대로 유지됩니다. 경고 표시줄 또는 데이터 > 통합 문서 링크에서 업데이트하십시오.
+settings.trust.compatibility	호환 모드
+settings.trust.compat-mode-notice	이전 형식 파일을 열 때 호환 모드 표시줄 표시
+settings.trust.compat-mode-notice-note	켬(기본값): 이전 형식 파일(Word 97-2003 또는 호환 모드 문서 .doc/.docx, Excel 97-2003 통합 문서 .xls, PowerPoint 97-2003 프레젠테이션 .ppt/.pps/.pot)을 열면 리본 아래에 노란색 호환 모드 표시줄이 나타납니다. 끔: 표시줄을 표시하지 않습니다. 저장 방식은 바뀌지 않습니다.
 settings.trust.macros	매크로
 settings.trust.macros-note	VBA 매크로는 실행되지 않습니다. 매크로가 있는 파일(.xlsm 등)은 매크로를 그대로 둔 채 저장됩니다.
 settings.trust.macros-note-desktop	통합 문서를 여는 것만으로는 VBA 매크로가 실행되지 않습니다. 경고 표시줄에서 “{enable}”을(를) 누른 통합 문서의 매크로만 실행됩니다. 문서와 프레젠테이션의 매크로는 실행되지 않습니다. 모든 파일은 매크로를 그대로 둔 채 저장됩니다.
