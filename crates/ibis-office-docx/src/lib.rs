@@ -479,6 +479,7 @@ use std::ops::Range;
 use std::sync::Arc;
 
 use gpui_kit::component::ActiveTheme as _;
+use gpui_kit::component::scroll::ScrollableElement as _;
 use gpui_kit::*;
 use crate::shell::palette::rgb;
 use ibis_doc_model::{FlowDocument, FlowPos, InsertFormat, Presentation, SlideId};
@@ -653,6 +654,8 @@ pub struct State {
     pub(crate) navigation_tab: NavigationTab,
     /// Word's Navigation Pane search query.
     pub(crate) nav_query: String,
+    /// Scroll handle of the Navigation Pane's page cards (local fork).
+    pub(crate) nav_pages_scroll: ScrollHandle,
     /// 上書き入力モード (Word's Overtype mode).
     pub(crate) overtype: bool,
     /// 新しいリスト スタイルの定義 (DOCX-LIST-011)
@@ -794,6 +797,7 @@ impl crate::shell::format::GestureView for State {
             accessibility_cache: _,
             navigation_tab: _,
             nav_query: _,
+            nav_pages_scroll: _,
             overtype: _,
             list_style: _,
             theme_panel: _,
@@ -1767,18 +1771,64 @@ impl FormatEditor for Document {
                 }
                 NavigationTab::Pages => {
                     let total_pages = editor.page_sizes().len().max(1);
+                    let current_page = editor.visible_page().min(total_pages - 1);
+                    let last_page = total_pages - 1;
+                    let pages_scroll = editor.doc_state().map(|s| s.nav_pages_scroll.clone()).unwrap_or_default();
+                    let nav_step = |id: &'static str, glyph: &'static str, target: usize| {
+                        div()
+                            .id(id)
+                            .flex_none()
+                            .px(px(7.))
+                            .py(px(3.))
+                            .rounded_md()
+                            .border_1()
+                            .border_color(rgb(0xdddddd))
+                            .bg(rgb(0xffffff))
+                            .hover(|s| s.bg(rgb(0xe8f0fe)).border_color(rgb(0x1a73e8)))
+                            .cursor_pointer()
+                            .text_size(px(12.))
+                            .child(glyph)
+                            .on_click(cx.listener(move |this, _, _, cx| {
+                                let target = target.min(last_page);
+                                if let Some(state) = this.doc_state_mut() {
+                                    state.nav_pages_scroll.scroll_to_item(target);
+                                }
+                                this.scroll_to_page(target, cx);
+                            }))
+                    };
+                    let controls = div()
+                        .flex()
+                        .flex_row()
+                        .items_center()
+                        .justify_between()
+                        .gap_1()
+                        .px(px(12.))
+                        .pb(px(6.))
+                        .child(nav_step("nav-page-first", "⏮", 0))
+                        .child(nav_step("nav-page-prev", "◀", current_page.saturating_sub(1)))
+                        .child(
+                            div()
+                                .flex_none()
+                                .text_size(px(12.))
+                                .text_color(rgb(0x666666))
+                                .child(SharedString::from(format!("{} / {}", current_page + 1, total_pages)))
+                        )
+                        .child(nav_step("nav-page-next", "▶", (current_page + 1).min(last_page)))
+                        .child(nav_step("nav-page-last", "⏭", last_page));
                     let page_cards: Vec<AnyElement> = (0..total_pages)
                         .map(|page_idx| {
                             let label = crate::shell::i18n::format("_docx.page-page", &[("page", &(page_idx + 1))]);
+                            let active = page_idx == current_page;
                             div()
                                 .id(("nav-page", page_idx))
+                                .flex_none()
                                 .mx(px(12.))
                                 .my(px(4.))
                                 .p(px(8.))
                                 .rounded_md()
                                 .border_1()
-                                .border_color(rgb(0xdddddd))
-                                .bg(rgb(0xffffff))
+                                .border_color(if active { rgb(0x1a73e8) } else { rgb(0xdddddd) })
+                                .bg(if active { rgb(0xe8f0fe) } else { rgb(0xffffff) })
                                 .hover(|s| s.bg(rgb(0xf5f5f5)).border_color(rgb(0x1a73e8)))
                                 .cursor_pointer()
                                 .flex()
@@ -1791,12 +1841,39 @@ impl FormatEditor for Document {
                                         .child(label)
                                 )
                                 .on_click(cx.listener(move |this, _, _, cx| {
+                                    if let Some(state) = this.doc_state_mut() {
+                                        state.nav_pages_scroll.scroll_to_item(page_idx);
+                                    }
                                     this.scroll_to_page(page_idx, cx);
                                 }))
                                 .into_any_element()
                         })
                         .collect();
-                    div().children(page_cards).into_any_element()
+                    div()
+                        .flex()
+                        .flex_col()
+                        .flex_1()
+                        .min_h_0()
+                        .child(controls)
+                        .child(
+                            div()
+                                .relative()
+                                .w_full()
+                                .flex_1()
+                                .min_h_0()
+                                .child(
+                                    div()
+                                        .id("nav-page-list")
+                                        .flex()
+                                        .flex_col()
+                                        .size_full()
+                                        .overflow_y_scroll()
+                                        .track_scroll(&pages_scroll)
+                                        .children(page_cards)
+                                )
+                                .vertical_scrollbar(&pages_scroll)
+                        )
+                        .into_any_element()
                 }
                 NavigationTab::Results => {
                     let flow = editor.flow();
@@ -1874,12 +1951,27 @@ impl FormatEditor for Document {
                 }
             };
 
+            let content = if tab == NavigationTab::Pages {
+                content
+            } else {
+                div()
+                    .id("docx-nav-scroll")
+                    .flex()
+                    .flex_col()
+                    .flex_1()
+                    .min_h_0()
+                    .overflow_y_scroll()
+                    .child(content)
+                    .into_any_element()
+            };
+
             div()
                 .id("docx-outline")
                 .w(px(240.))
                 .h_full()
                 .flex_shrink_0()
-                .overflow_y_scroll()
+                .flex()
+                .flex_col()
                 .py(px(8.))
                 .border_r_1()
                 .border_color(rgb(0xe0e0e0))
@@ -2318,8 +2410,12 @@ impl BaseEditor {
 
     /// Word's Navigation Pane: switch active tab (Headings / Pages / Results).
     pub(crate) fn set_navigation_tab(&mut self, tab: NavigationTab, cx: &mut Context<Self>) {
+        let current = (tab == NavigationTab::Pages).then(|| self.visible_page());
         if let Some(state) = self.doc_state_mut() {
             state.navigation_tab = tab;
+            if let Some(current) = current {
+                state.nav_pages_scroll.scroll_to_item(current);
+            }
         }
         cx.notify();
     }

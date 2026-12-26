@@ -227,6 +227,12 @@ pub fn open_markdown_file_for_locale(data: Vec<u8>, base_dir: Option<&std::path:
         opened.source.set_raw_markdown(raw);
     }
     crate::apply_pageless_default_view(&mut opened);
+    // Local fork: open Markdown in paged Print Layout so it previews like a PDF (page count, page list and page navigation).
+    if let Some(flow) = opened.presentation.flow.as_mut() {
+        let doc = std::sync::Arc::make_mut(flow);
+        doc.view_mode = ibis_doc_model::DocumentViewMode::Print;
+        doc.view_mode_explicit = false;
+    }
     Ok(opened)
 }
 
