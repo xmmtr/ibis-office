@@ -815,6 +815,9 @@ settings.save.note	מיקום השחזור האוטומטי, ופורמט הגי
 settings.save.web	בדפדפן, הדפדפן שומר את מה שאתה שומר.
 settings.trust.links-warning	הצג סרגל אזהרה כשאני פותח חוברת שמקשרת לחוברות אחרות
 settings.trust.links-note	ערכי הקישורים נשארים כפי שנשמרו לאחרונה. עדכן אותם מהסרגל או מנתונים > קישורי חוברות.
+settings.trust.compatibility	Compatibility Mode
+settings.trust.compat-mode-notice	Show the Compatibility Mode bar when opening old-format files
+settings.trust.compat-mode-notice-note	On (default): files in an old format (Word 97-2003 or compatibility-mode documents .doc/.docx, Excel 97-2003 workbooks .xls, PowerPoint 97-2003 presentations .ppt/.pps/.pot) show the yellow Compatibility Mode bar under the ribbon. Off: the bar is not shown. This does not change how files are saved.
 settings.trust.macros	מאקרו
 settings.trust.macros-note	מאקרו VBA אינם מופעלים. קובץ עם מאקרו (.xlsm וכדומה) נשמר עם המאקרו כפי שהם.
 settings.trust.macros-note-desktop	פתיחת חוברת עבודה אינה מפעילה את פקודות המאקרו של VBA שבה. פועלות רק פקודות המאקרו של חוברת עבודה שבה לחצתם על „{enable}” בסרגל האזהרה. פקודות מאקרו במסמכים ובמצגות אינן מופעלות. כל קובץ נשמר עם פקודות המאקרו שלו כפי שהן.

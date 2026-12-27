@@ -815,6 +815,9 @@ settings.save.note	موقع الاسترداد التلقائي وتنسيق ا�
 settings.save.web	في المتصفح، يحتفظ المتصفح بما تحفظه.
 settings.trust.links-warning	إظهار شريط تحذير عند فتح مصنف يرتبط بمصنفات أخرى
 settings.trust.links-note	تبقى قيم الارتباطات كما حُفظت آخر مرة. حدّثها من الشريط أو من البيانات > ارتباطات المصنفات.
+settings.trust.compatibility	Compatibility Mode
+settings.trust.compat-mode-notice	Show the Compatibility Mode bar when opening old-format files
+settings.trust.compat-mode-notice-note	On (default): files in an old format (Word 97-2003 or compatibility-mode documents .doc/.docx, Excel 97-2003 workbooks .xls, PowerPoint 97-2003 presentations .ppt/.pps/.pot) show the yellow Compatibility Mode bar under the ribbon. Off: the bar is not shown. This does not change how files are saved.
 settings.trust.macros	وحدات الماكرو
 settings.trust.macros-note	لا تُشغَّل وحدات ماكرو VBA. يُحفظ الملف الذي يحتوي على وحدات ماكرو (.xlsm وما شابه) مع وحدات الماكرو كما هي.
 settings.trust.macros-note-desktop	لا يؤدي فتح مصنف إلى تشغيل وحدات ماكرو VBA الموجودة فيه. لا تعمل إلا وحدات الماكرو في المصنف الذي ضغطت فيه على «{enable}» في شريط التحذير. لا تُشغَّل وحدات الماكرو في المستندات والعروض التقديمية. يُحفظ كل ملف مع وحدات الماكرو كما هي.

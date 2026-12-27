@@ -815,6 +815,9 @@ settings.save.note	De locatie voor automatisch herstellen en het back-upformaat 
 settings.save.web	In de browser bewaart de browser wat u opslaat.
 settings.trust.links-warning	Een waarschuwingsbalk tonen wanneer ik een werkmap open die naar andere werkmappen verwijst
 settings.trust.links-note	De waarden van de koppelingen blijven zoals ze het laatst zijn opgeslagen. Werk ze bij met de balk of via Gegevens > Werkmapkoppelingen.
+settings.trust.compatibility	Compatibility Mode
+settings.trust.compat-mode-notice	Show the Compatibility Mode bar when opening old-format files
+settings.trust.compat-mode-notice-note	On (default): files in an old format (Word 97-2003 or compatibility-mode documents .doc/.docx, Excel 97-2003 workbooks .xls, PowerPoint 97-2003 presentations .ppt/.pps/.pot) show the yellow Compatibility Mode bar under the ribbon. Off: the bar is not shown. This does not change how files are saved.
 settings.trust.macros	Macro's
 settings.trust.macros-note	VBA-macro's worden niet uitgevoerd. Een bestand met macro's (.xlsm en dergelijke) wordt met de macro's zoals ze zijn opgeslagen.
 settings.trust.macros-note-desktop	Als u een werkmap opent, worden de VBA-macro's niet uitgevoerd. Alleen de macro's van een werkmap waarvoor u op de waarschuwingsbalk op ‘{enable}’ hebt geklikt, worden uitgevoerd. Macro's in documenten en presentaties worden niet uitgevoerd. Elk bestand wordt met de macro's zoals ze zijn opgeslagen.

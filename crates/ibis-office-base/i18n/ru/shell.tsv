@@ -815,6 +815,9 @@ settings.save.note	Расположение автовосстановления
 settings.save.web	В браузере сохраняется то, что сохраняет браузер.
 settings.trust.links-warning	Показывать предупреждение, когда я открываю книгу со ссылками на другие книги
 settings.trust.links-note	Значения ссылок остаются такими, какими были при последнем сохранении. Обновите их с помощью панели или через «Данные» > «Связи с книгами».
+settings.trust.compatibility	Compatibility Mode
+settings.trust.compat-mode-notice	Show the Compatibility Mode bar when opening old-format files
+settings.trust.compat-mode-notice-note	On (default): files in an old format (Word 97-2003 or compatibility-mode documents .doc/.docx, Excel 97-2003 workbooks .xls, PowerPoint 97-2003 presentations .ppt/.pps/.pot) show the yellow Compatibility Mode bar under the ribbon. Off: the bar is not shown. This does not change how files are saved.
 settings.trust.macros	Макросы
 settings.trust.macros-note	Макросы VBA не выполняются. Файл с макросами (.xlsm и подобные) сохраняется с макросами в том виде, в каком они есть.
 settings.trust.macros-note-desktop	При открытии книги её макросы VBA не выполняются. Выполняются только макросы книги, для которой вы нажали «{enable}» на панели предупреждения. Макросы в документах и презентациях не выполняются. Каждый файл сохраняется с макросами в том виде, в каком они есть.

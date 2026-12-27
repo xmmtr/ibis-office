@@ -815,6 +815,9 @@ settings.save.note	Vị trí tự động khôi phục và định dạng, vị 
 settings.save.web	Trên trình duyệt, trình duyệt giữ những gì bạn lưu.
 settings.trust.links-warning	Hiển thị thanh cảnh báo khi tôi mở sổ làm việc có liên kết đến sổ làm việc khác
 settings.trust.links-note	Giá trị của liên kết được giữ như lần lưu cuối. Cập nhật bằng thanh cảnh báo hoặc Dữ liệu > Liên kết sổ làm việc.
+settings.trust.compatibility	Compatibility Mode
+settings.trust.compat-mode-notice	Show the Compatibility Mode bar when opening old-format files
+settings.trust.compat-mode-notice-note	On (default): files in an old format (Word 97-2003 or compatibility-mode documents .doc/.docx, Excel 97-2003 workbooks .xls, PowerPoint 97-2003 presentations .ppt/.pps/.pot) show the yellow Compatibility Mode bar under the ribbon. Off: the bar is not shown. This does not change how files are saved.
 settings.trust.macros	Macro
 settings.trust.macros-note	Macro VBA không được chạy. Tệp có macro (.xlsm và tương tự) được lưu với macro giữ nguyên.
 settings.trust.macros-note-desktop	Mở sổ làm việc không chạy macro VBA trong đó. Chỉ macro của sổ làm việc mà bạn đã nhấn “{enable}” trên thanh cảnh báo mới chạy. Macro trong tài liệu và bản trình bày không được chạy. Mọi tệp đều được lưu với macro giữ nguyên.

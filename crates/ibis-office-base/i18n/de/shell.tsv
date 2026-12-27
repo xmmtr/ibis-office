@@ -815,6 +815,9 @@ settings.save.note	Speicherort für AutoWiederherstellen sowie Sicherungsformat 
 settings.save.web	Im Browser behält der Browser, was Sie speichern.
 settings.trust.links-warning	Eine Warnleiste anzeigen, wenn ich eine Arbeitsmappe öffne, die auf andere Arbeitsmappen verweist
 settings.trust.links-note	Die Werte der Verknüpfungen bleiben wie zuletzt gespeichert. Aktualisieren Sie sie mit der Leiste oder unter Daten > Arbeitsmappenverknüpfungen.
+settings.trust.compatibility	Compatibility Mode
+settings.trust.compat-mode-notice	Show the Compatibility Mode bar when opening old-format files
+settings.trust.compat-mode-notice-note	On (default): files in an old format (Word 97-2003 or compatibility-mode documents .doc/.docx, Excel 97-2003 workbooks .xls, PowerPoint 97-2003 presentations .ppt/.pps/.pot) show the yellow Compatibility Mode bar under the ribbon. Off: the bar is not shown. This does not change how files are saved.
 settings.trust.macros	Makros
 settings.trust.macros-note	VBA-Makros werden nicht ausgeführt. Eine Datei mit Makros (.xlsm und ähnlich) wird mit ihren Makros unverändert gespeichert.
 settings.trust.macros-note-desktop	Beim Öffnen einer Arbeitsmappe werden ihre VBA-Makros nicht ausgeführt. Es laufen nur die Makros einer Arbeitsmappe, bei der Sie in der Warnleiste auf „{enable}“ geklickt haben. Makros in Dokumenten und Präsentationen werden nicht ausgeführt. Jede Datei wird mit ihren Makros unverändert gespeichert.

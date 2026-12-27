@@ -815,6 +815,9 @@ settings.save.note	O local da recuperação automática e o formato e o local do
 settings.save.web	No navegador, o navegador mantém o que você salva.
 settings.trust.links-warning	Mostrar uma barra de aviso ao abrir uma pasta de trabalho que tem vínculos com outras pastas de trabalho
 settings.trust.links-note	Os valores dos vínculos permanecem como foram salvos por último. Atualize-os com a barra ou com Dados > Vínculos da Pasta de Trabalho.
+settings.trust.compatibility	Compatibility Mode
+settings.trust.compat-mode-notice	Show the Compatibility Mode bar when opening old-format files
+settings.trust.compat-mode-notice-note	On (default): files in an old format (Word 97-2003 or compatibility-mode documents .doc/.docx, Excel 97-2003 workbooks .xls, PowerPoint 97-2003 presentations .ppt/.pps/.pot) show the yellow Compatibility Mode bar under the ribbon. Off: the bar is not shown. This does not change how files are saved.
 settings.trust.macros	Macros
 settings.trust.macros-note	As macros VBA não são executadas. Um arquivo com macros (.xlsm e semelhantes) é salvo com as macros como estão.
 settings.trust.macros-note-desktop	Abrir uma pasta de trabalho não executa as macros VBA dela. Só são executadas as macros de uma pasta de trabalho em que você clicou em “{enable}” na barra de aviso. As macros de documentos e apresentações não são executadas. Todo arquivo é salvo com as macros como estão.

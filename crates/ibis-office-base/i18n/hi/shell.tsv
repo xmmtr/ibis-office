@@ -815,6 +815,9 @@ settings.save.note	स्वतः पुनर्प्राप्ति स�
 settings.save.web	ब्राउज़र में, आप जो सहेजते हैं वह ब्राउज़र रखता है।
 settings.trust.links-warning	दूसरी कार्यपुस्तिकाओं से लिंक वाली कार्यपुस्तिका खोलते समय चेतावनी पट्टी दिखाएँ
 settings.trust.links-note	लिंक के मान अंतिम सहेजे गए रूप में रहते हैं। पट्टी से या डेटा > कार्यपुस्तिका लिंक से उन्हें अद्यतन करें।
+settings.trust.compatibility	Compatibility Mode
+settings.trust.compat-mode-notice	Show the Compatibility Mode bar when opening old-format files
+settings.trust.compat-mode-notice-note	On (default): files in an old format (Word 97-2003 or compatibility-mode documents .doc/.docx, Excel 97-2003 workbooks .xls, PowerPoint 97-2003 presentations .ppt/.pps/.pot) show the yellow Compatibility Mode bar under the ribbon. Off: the bar is not shown. This does not change how files are saved.
 settings.trust.macros	मैक्रो
 settings.trust.macros-note	VBA मैक्रो नहीं चलाए जाते। मैक्रो वाली फ़ाइल (.xlsm आदि) अपने मैक्रो सहित जैसी है वैसी ही सहेजी जाती है।
 settings.trust.macros-note-desktop	कार्यपुस्तिका खोलने भर से उसके VBA मैक्रो नहीं चलते। केवल उसी कार्यपुस्तिका के मैक्रो चलते हैं जिसकी चेतावनी पट्टी पर आपने “{enable}” दबाया हो। दस्तावेज़ों और प्रस्तुतियों के मैक्रो नहीं चलाए जाते। हर फ़ाइल अपने मैक्रो सहित जैसी है वैसी ही सहेजी जाती है।

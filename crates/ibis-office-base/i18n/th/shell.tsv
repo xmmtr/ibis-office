@@ -815,6 +815,9 @@ settings.save.note	ตำแหน่งการกู้คืนอัตโ�
 settings.save.web	ในเบราว์เซอร์ เบราว์เซอร์จะเก็บสิ่งที่คุณบันทึก
 settings.trust.links-warning	แสดงแถบคำเตือนเมื่อเปิดสมุดงานที่เชื่อมโยงกับสมุดงานอื่น
 settings.trust.links-note	ค่าของลิงก์จะคงไว้ตามที่บันทึกล่าสุด อัปเดตได้ด้วยแถบนี้หรือที่ ข้อมูล > ลิงก์สมุดงาน
+settings.trust.compatibility	Compatibility Mode
+settings.trust.compat-mode-notice	Show the Compatibility Mode bar when opening old-format files
+settings.trust.compat-mode-notice-note	On (default): files in an old format (Word 97-2003 or compatibility-mode documents .doc/.docx, Excel 97-2003 workbooks .xls, PowerPoint 97-2003 presentations .ppt/.pps/.pot) show the yellow Compatibility Mode bar under the ribbon. Off: the bar is not shown. This does not change how files are saved.
 settings.trust.macros	มาโคร
 settings.trust.macros-note	ไม่รันมาโคร VBA ไฟล์ที่มีมาโคร (.xlsm และอื่นๆ) จะถูกบันทึกพร้อมมาโครตามเดิม
 settings.trust.macros-note-desktop	การเปิดเวิร์กบุ๊กไม่ได้รันมาโคร VBA ในเวิร์กบุ๊กนั้น เฉพาะมาโครของเวิร์กบุ๊กที่คุณกด “{enable}” บนแถบคำเตือนเท่านั้นที่จะรัน มาโครในเอกสารและงานนำเสนอจะไม่ถูกรัน ทุกไฟล์จะถูกบันทึกพร้อมมาโครตามเดิม

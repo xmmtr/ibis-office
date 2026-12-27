@@ -815,6 +815,9 @@ settings.save.note	La ubicación de la recuperación automática y el formato y 
 settings.save.web	En el navegador, el navegador conserva lo que guarda.
 settings.trust.links-warning	Mostrar una barra de advertencia al abrir un libro que tiene vínculos a otros libros
 settings.trust.links-note	Los valores de los vínculos se quedan como se guardaron por última vez. Actualícelos con la barra o con Datos > Vínculos del libro.
+settings.trust.compatibility	Compatibility Mode
+settings.trust.compat-mode-notice	Show the Compatibility Mode bar when opening old-format files
+settings.trust.compat-mode-notice-note	On (default): files in an old format (Word 97-2003 or compatibility-mode documents .doc/.docx, Excel 97-2003 workbooks .xls, PowerPoint 97-2003 presentations .ppt/.pps/.pot) show the yellow Compatibility Mode bar under the ribbon. Off: the bar is not shown. This does not change how files are saved.
 settings.trust.macros	Macros
 settings.trust.macros-note	No se ejecutan macros VBA. Un archivo con macros (.xlsm y similares) se guarda con sus macros tal cual.
 settings.trust.macros-note-desktop	Al abrir un libro no se ejecutan sus macros VBA. Solo se ejecutan las macros de un libro en el que haya pulsado «{enable}» en la barra de advertencia. Las macros de documentos y presentaciones no se ejecutan. Todos los archivos se guardan con sus macros tal cual.

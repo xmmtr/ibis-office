@@ -158,6 +158,51 @@ settings.assoc.wordperfect	*	a product name and its extensions, the same in ever
 settings.assoc.pdf	*	the same in at least 12 of the 17 languages (a product name, a unit, an abbreviation, a form of placeholders only), 2026-12-01
 settings.assoc.xdw	*	the same in at least 12 of the 17 languages (a product name, a unit, an abbreviation, a form of placeholders only), 2026-12-01
 settings.assoc.xps	*	the same in at least 12 of the 17 languages (a product name, a unit, an abbreviation, a form of placeholders only), 2026-12-01
+settings.trust.compat-mode-notice	ar	the same as English on purpose: the local fork's Compatibility Mode switch (xmmtr/ibis-office), not translated, 2026-12-27
+settings.trust.compat-mode-notice	de	the same as English on purpose: the local fork's Compatibility Mode switch (xmmtr/ibis-office), not translated, 2026-12-27
+settings.trust.compat-mode-notice	es	the same as English on purpose: the local fork's Compatibility Mode switch (xmmtr/ibis-office), not translated, 2026-12-27
+settings.trust.compat-mode-notice	fr	the same as English on purpose: the local fork's Compatibility Mode switch (xmmtr/ibis-office), not translated, 2026-12-27
+settings.trust.compat-mode-notice	he	the same as English on purpose: the local fork's Compatibility Mode switch (xmmtr/ibis-office), not translated, 2026-12-27
+settings.trust.compat-mode-notice	hi	the same as English on purpose: the local fork's Compatibility Mode switch (xmmtr/ibis-office), not translated, 2026-12-27
+settings.trust.compat-mode-notice	id	the same as English on purpose: the local fork's Compatibility Mode switch (xmmtr/ibis-office), not translated, 2026-12-27
+settings.trust.compat-mode-notice	it	the same as English on purpose: the local fork's Compatibility Mode switch (xmmtr/ibis-office), not translated, 2026-12-27
+settings.trust.compat-mode-notice	nl	the same as English on purpose: the local fork's Compatibility Mode switch (xmmtr/ibis-office), not translated, 2026-12-27
+settings.trust.compat-mode-notice	pl	the same as English on purpose: the local fork's Compatibility Mode switch (xmmtr/ibis-office), not translated, 2026-12-27
+settings.trust.compat-mode-notice	pt	the same as English on purpose: the local fork's Compatibility Mode switch (xmmtr/ibis-office), not translated, 2026-12-27
+settings.trust.compat-mode-notice	ru	the same as English on purpose: the local fork's Compatibility Mode switch (xmmtr/ibis-office), not translated, 2026-12-27
+settings.trust.compat-mode-notice	th	the same as English on purpose: the local fork's Compatibility Mode switch (xmmtr/ibis-office), not translated, 2026-12-27
+settings.trust.compat-mode-notice	tr	the same as English on purpose: the local fork's Compatibility Mode switch (xmmtr/ibis-office), not translated, 2026-12-27
+settings.trust.compat-mode-notice	vi	the same as English on purpose: the local fork's Compatibility Mode switch (xmmtr/ibis-office), not translated, 2026-12-27
+settings.trust.compat-mode-notice-note	ar	the same as English on purpose: the local fork's Compatibility Mode switch (xmmtr/ibis-office), not translated, 2026-12-27
+settings.trust.compat-mode-notice-note	de	the same as English on purpose: the local fork's Compatibility Mode switch (xmmtr/ibis-office), not translated, 2026-12-27
+settings.trust.compat-mode-notice-note	es	the same as English on purpose: the local fork's Compatibility Mode switch (xmmtr/ibis-office), not translated, 2026-12-27
+settings.trust.compat-mode-notice-note	fr	the same as English on purpose: the local fork's Compatibility Mode switch (xmmtr/ibis-office), not translated, 2026-12-27
+settings.trust.compat-mode-notice-note	he	the same as English on purpose: the local fork's Compatibility Mode switch (xmmtr/ibis-office), not translated, 2026-12-27
+settings.trust.compat-mode-notice-note	hi	the same as English on purpose: the local fork's Compatibility Mode switch (xmmtr/ibis-office), not translated, 2026-12-27
+settings.trust.compat-mode-notice-note	id	the same as English on purpose: the local fork's Compatibility Mode switch (xmmtr/ibis-office), not translated, 2026-12-27
+settings.trust.compat-mode-notice-note	it	the same as English on purpose: the local fork's Compatibility Mode switch (xmmtr/ibis-office), not translated, 2026-12-27
+settings.trust.compat-mode-notice-note	nl	the same as English on purpose: the local fork's Compatibility Mode switch (xmmtr/ibis-office), not translated, 2026-12-27
+settings.trust.compat-mode-notice-note	pl	the same as English on purpose: the local fork's Compatibility Mode switch (xmmtr/ibis-office), not translated, 2026-12-27
+settings.trust.compat-mode-notice-note	pt	the same as English on purpose: the local fork's Compatibility Mode switch (xmmtr/ibis-office), not translated, 2026-12-27
+settings.trust.compat-mode-notice-note	ru	the same as English on purpose: the local fork's Compatibility Mode switch (xmmtr/ibis-office), not translated, 2026-12-27
+settings.trust.compat-mode-notice-note	th	the same as English on purpose: the local fork's Compatibility Mode switch (xmmtr/ibis-office), not translated, 2026-12-27
+settings.trust.compat-mode-notice-note	tr	the same as English on purpose: the local fork's Compatibility Mode switch (xmmtr/ibis-office), not translated, 2026-12-27
+settings.trust.compat-mode-notice-note	vi	the same as English on purpose: the local fork's Compatibility Mode switch (xmmtr/ibis-office), not translated, 2026-12-27
+settings.trust.compatibility	ar	the same as English on purpose: the local fork's Compatibility Mode switch (xmmtr/ibis-office), not translated, 2026-12-27
+settings.trust.compatibility	de	the same as English on purpose: the local fork's Compatibility Mode switch (xmmtr/ibis-office), not translated, 2026-12-27
+settings.trust.compatibility	es	the same as English on purpose: the local fork's Compatibility Mode switch (xmmtr/ibis-office), not translated, 2026-12-27
+settings.trust.compatibility	fr	the same as English on purpose: the local fork's Compatibility Mode switch (xmmtr/ibis-office), not translated, 2026-12-27
+settings.trust.compatibility	he	the same as English on purpose: the local fork's Compatibility Mode switch (xmmtr/ibis-office), not translated, 2026-12-27
+settings.trust.compatibility	hi	the same as English on purpose: the local fork's Compatibility Mode switch (xmmtr/ibis-office), not translated, 2026-12-27
+settings.trust.compatibility	id	the same as English on purpose: the local fork's Compatibility Mode switch (xmmtr/ibis-office), not translated, 2026-12-27
+settings.trust.compatibility	it	the same as English on purpose: the local fork's Compatibility Mode switch (xmmtr/ibis-office), not translated, 2026-12-27
+settings.trust.compatibility	nl	the same as English on purpose: the local fork's Compatibility Mode switch (xmmtr/ibis-office), not translated, 2026-12-27
+settings.trust.compatibility	pl	the same as English on purpose: the local fork's Compatibility Mode switch (xmmtr/ibis-office), not translated, 2026-12-27
+settings.trust.compatibility	pt	the same as English on purpose: the local fork's Compatibility Mode switch (xmmtr/ibis-office), not translated, 2026-12-27
+settings.trust.compatibility	ru	the same as English on purpose: the local fork's Compatibility Mode switch (xmmtr/ibis-office), not translated, 2026-12-27
+settings.trust.compatibility	th	the same as English on purpose: the local fork's Compatibility Mode switch (xmmtr/ibis-office), not translated, 2026-12-27
+settings.trust.compatibility	tr	the same as English on purpose: the local fork's Compatibility Mode switch (xmmtr/ibis-office), not translated, 2026-12-27
+settings.trust.compatibility	vi	the same as English on purpose: the local fork's Compatibility Mode switch (xmmtr/ibis-office), not translated, 2026-12-27
 shell.ai.dialog.url	*	the same in at least 12 of the 17 languages (a product name, a unit, an abbreviation, a form of placeholders only), 2026-12-01
 shell.ai.error.code	*	the same in at least 12 of the 17 languages (a product name, a unit, an abbreviation, a form of placeholders only), 2026-12-01
 shell.ai.format.chat	*	the same in at least 12 of the 17 languages (a product name, a unit, an abbreviation, a form of placeholders only), 2026-12-01

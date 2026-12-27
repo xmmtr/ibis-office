@@ -815,6 +815,9 @@ settings.save.note	Otomatik Kurtarma konumu ile yedek biçimi ve konumu Dosya me
 settings.save.web	Tarayıcıda, kaydettiğiniz şeyi tarayıcı tutar.
 settings.trust.links-warning	Başka çalışma kitaplarına bağlantı içeren bir çalışma kitabı açtığımda uyarı çubuğu göster
 settings.trust.links-note	Bağlantıların değerleri son kayıttaki gibi kalır. Uyarı çubuğuyla veya Veri > Çalışma Kitabı Bağlantıları ile güncelleyin.
+settings.trust.compatibility	Compatibility Mode
+settings.trust.compat-mode-notice	Show the Compatibility Mode bar when opening old-format files
+settings.trust.compat-mode-notice-note	On (default): files in an old format (Word 97-2003 or compatibility-mode documents .doc/.docx, Excel 97-2003 workbooks .xls, PowerPoint 97-2003 presentations .ppt/.pps/.pot) show the yellow Compatibility Mode bar under the ribbon. Off: the bar is not shown. This does not change how files are saved.
 settings.trust.macros	Makrolar
 settings.trust.macros-note	VBA makroları çalıştırılmaz. Makro içeren bir dosya (.xlsm ve benzeri) makroları olduğu gibi korunarak kaydedilir.
 settings.trust.macros-note-desktop	Bir çalışma kitabını açmak VBA makrolarını çalıştırmaz. Yalnızca uyarı çubuğunda “{enable}” düğmesine bastığınız çalışma kitabının makroları çalışır. Belgelerdeki ve sunulardaki makrolar çalıştırılmaz. Her dosya makroları olduğu gibi korunarak kaydedilir.

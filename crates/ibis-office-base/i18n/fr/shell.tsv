@@ -815,6 +815,9 @@ settings.save.note	L'emplacement de la récupération automatique ainsi que le f
 settings.save.web	Dans le navigateur, c'est le navigateur qui conserve ce que vous enregistrez.
 settings.trust.links-warning	Afficher une barre d'avertissement à l'ouverture d'un classeur qui contient des liens vers d'autres classeurs
 settings.trust.links-note	Les valeurs des liens restent celles de la dernière sauvegarde. Mettez-les à jour avec la barre ou avec Données > Liens vers les classeurs.
+settings.trust.compatibility	Compatibility Mode
+settings.trust.compat-mode-notice	Show the Compatibility Mode bar when opening old-format files
+settings.trust.compat-mode-notice-note	On (default): files in an old format (Word 97-2003 or compatibility-mode documents .doc/.docx, Excel 97-2003 workbooks .xls, PowerPoint 97-2003 presentations .ppt/.pps/.pot) show the yellow Compatibility Mode bar under the ribbon. Off: the bar is not shown. This does not change how files are saved.
 settings.trust.macros	Macros
 settings.trust.macros-note	Les macros VBA ne sont pas exécutées. Un fichier contenant des macros (.xlsm et similaires) est enregistré avec ses macros telles quelles.
 settings.trust.macros-note-desktop	L’ouverture d’un classeur n’exécute pas ses macros VBA. Seules s’exécutent les macros d’un classeur pour lequel vous avez cliqué sur « {enable} » dans la barre d’avertissement. Les macros des documents et des présentations ne sont pas exécutées. Chaque fichier est enregistré avec ses macros telles quelles.

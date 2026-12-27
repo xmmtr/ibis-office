@@ -815,6 +815,9 @@ settings.save.note	Lokalizacja Autoodzyskiwania oraz format i lokalizacja kopii 
 settings.save.web	W przeglądarce to, co zapiszesz, przechowuje przeglądarka.
 settings.trust.links-warning	Pokaż pasek ostrzeżenia, gdy otwieram skoroszyt połączony z innymi skoroszytami
 settings.trust.links-note	Wartości połączeń pozostają takie, jak przy ostatnim zapisie. Zaktualizuj je za pomocą paska lub polecenia Dane > Połączenia skoroszytu.
+settings.trust.compatibility	Compatibility Mode
+settings.trust.compat-mode-notice	Show the Compatibility Mode bar when opening old-format files
+settings.trust.compat-mode-notice-note	On (default): files in an old format (Word 97-2003 or compatibility-mode documents .doc/.docx, Excel 97-2003 workbooks .xls, PowerPoint 97-2003 presentations .ppt/.pps/.pot) show the yellow Compatibility Mode bar under the ribbon. Off: the bar is not shown. This does not change how files are saved.
 settings.trust.macros	Makra
 settings.trust.macros-note	Makra VBA nie są uruchamiane. Plik z makrami (.xlsm i podobne) jest zapisywany z makrami bez zmian.
 settings.trust.macros-note-desktop	Otwarcie skoroszytu nie uruchamia jego makr VBA. Działają tylko makra skoroszytu, dla którego naciśnięto „{enable}” na pasku ostrzeżenia. Makra w dokumentach i prezentacjach nie są uruchamiane. Każdy plik jest zapisywany z makrami bez zmian.
