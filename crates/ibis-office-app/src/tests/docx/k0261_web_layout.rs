@@ -388,22 +388,25 @@ fn k0261_t07_pdf_export_from_web_layout_keeps_a4_pagination() {
     }
 }
 
-/// K0261 T08 (R13): `.md`, `.html`, `.txt`, and `.eml` open in default Web Layout (`view_mode_explicit == false`),
+/// K0261 T08 (R13): `.html`, `.txt`, and `.eml` open in default Web Layout (`view_mode_explicit == false`),
 /// and saving them to `.docx` without an explicit view switch writes Word's default Print view (no `w:view="web"`).
+///
+/// Local fork: a Markdown file opens in Print Layout, paged like a PDF (`883d42b`), so `.md` expects `Print`.
+/// The rest is as upstream: `view_mode_explicit == false`, and a save to `.docx` writes no `w:view="web"`.
 #[cfg(test)]
 #[test]
 fn k0261_t08_save_docx_from_default_web_writes_print_view() {
-    let inputs: Vec<(&str, ibis_formats::Opened)> = vec![
-        ("md", ibis_formats::markdown::open_markdown_file(b"# Title\n\nHello Markdown.\n".to_vec(), None).expect("open md")),
-        ("html", ibis_formats::docx_convert::import_html(b"<html><body><h1>Title</h1><p>Hello HTML.</p></body></html>").expect("open html")),
-        ("txt", ibis_formats::docx_convert::import_txt(b"Hello plain text line 1.\nLine 2.\n").expect("open txt")),
-        ("eml", ibis_formats::eml::open(b"From: a@example.com\r\nTo: b@example.com\r\nSubject: Hi\r\n\r\nHello email body.\r\n").expect("open eml")),
+    let inputs: Vec<(&str, DocumentViewMode, ibis_formats::Opened)> = vec![
+        ("md", DocumentViewMode::Print, ibis_formats::markdown::open_markdown_file(b"# Title\n\nHello Markdown.\n".to_vec(), None).expect("open md")),
+        ("html", DocumentViewMode::Web, ibis_formats::docx_convert::import_html(b"<html><body><h1>Title</h1><p>Hello HTML.</p></body></html>").expect("open html")),
+        ("txt", DocumentViewMode::Web, ibis_formats::docx_convert::import_txt(b"Hello plain text line 1.\nLine 2.\n").expect("open txt")),
+        ("eml", DocumentViewMode::Web, ibis_formats::eml::open(b"From: a@example.com\r\nTo: b@example.com\r\nSubject: Hi\r\n\r\nHello email body.\r\n").expect("open eml")),
     ];
 
-    for (tag, opened) in inputs {
+    for (tag, default_view, opened) in inputs {
         let flow = opened.presentation.flow.as_ref().expect("flow");
-        assert_eq!(flow.view_mode, DocumentViewMode::Web, "{tag}: must default to Web Layout on open");
-        assert!(!flow.view_mode_explicit, "{tag}: default Web Layout must have view_mode_explicit=false");
+        assert_eq!(flow.view_mode, default_view, "{tag}: must open in its default view");
+        assert!(!flow.view_mode_explicit, "{tag}: the default view must have view_mode_explicit=false");
 
         let saved = opened.source.save(&opened.presentation, SaveOptions::default()).expect("save docx");
         let pkg = Package::open(saved.clone()).expect("open saved docx");
