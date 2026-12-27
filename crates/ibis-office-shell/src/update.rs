@@ -450,9 +450,11 @@ pub fn check_now(cx: &mut App) {
     }
 }
 
-/// Called once the first window is open: look for an update without delaying anything. The check is made whatever the setting
-/// 起動時に更新を確かめる says (the start window's 「ibisOffice を更新する」 button needs it); the setting only decides whether
-/// the question 「更新しますか？」 is asked by itself.
+/// Called once the first window is open: look for an update without delaying anything. Upstream made the check whatever the setting
+/// 起動時に更新を確かめる said (the start window's 「ibisOffice を更新する」 button needs it), the setting deciding only whether the question
+/// 「更新しますか？」 is asked by itself. Local fork (for the boss, who wants nothing read from the network unasked): the setting is kept to
+/// what it says — off, a start reads nothing (see `unasked_check_due`); a check the user asks for still looks, and the start window's
+/// button shows what that found.
 pub fn start(cx: &mut App) {
     background_check(cx, check_enabled(), Duration::from_secs(3));
 }
@@ -461,6 +463,17 @@ pub fn start(cx: &mut App) {
 /// Nothing is asked; the window shows 「ibisOffice を更新する」 once a newer version is known. Not in the browser.
 pub(crate) fn check_for_start_window(cx: &mut App) {
     background_check(cx, false, Duration::ZERO);
+}
+
+/// Whether a check that nobody asked for (at the start, for a new start window) is made now. Local fork: only while
+/// 起動時に更新を確かめる is on — upstream made it whatever the setting said. And as upstream: not when a newer version is already known,
+/// or a check (background or user-initiated) was made lately or is running.
+fn unasked_check_due(now: u64) -> bool {
+    check_enabled()
+        && available_version().is_none()
+        && !BACKGROUND.with(|b| b.get())
+        && !CHECKING.with(|c| c.get())
+        && !LAST_BACKGROUND.with(|l| l.get()).is_some_and(|last| now.saturating_sub(last) < RECHECK_MILLIS)
 }
 
 /// Minutes during which a check that was made is not made again.
@@ -485,11 +498,7 @@ fn background_check(cx: &mut App, ask: bool, delay: Duration) {
     #[allow(unreachable_code)]
     {
         let now = crate::clock::unix_millis();
-        // A newer version is already known; or a check (background or user-initiated) was made lately or is running.
-        if available_version().is_some() || BACKGROUND.with(|b| b.get()) || CHECKING.with(|c| c.get()) {
-            return;
-        }
-        if LAST_BACKGROUND.with(|l| l.get()).is_some_and(|last| now.saturating_sub(last) < RECHECK_MILLIS) {
+        if !unasked_check_due(now) {
             return;
         }
         let epoch = CHECK_EPOCH.with(|e| e.get());
@@ -1960,6 +1969,28 @@ mod tests {
         // Restore settings.
         settings::set(CHECK_KEY, prev_check.as_deref().unwrap_or("1"));
         settings::set(ATTEMPT_KEY, prev_attempt.as_deref().unwrap_or(""));
+    }
+
+    // ---- Local fork: with 起動時に更新を確かめる off, a start reads nothing from the network ---
+
+    #[test]
+    fn setting_off_makes_no_check_that_nobody_asked_for() {
+        let _env_lock = ENV_LOCK.lock().unwrap_or_else(|e| e.into_inner());
+        let prev_check = settings::get(CHECK_KEY);
+        let now = crate::clock::unix_millis();
+
+        set_check_enabled(false);
+        assert!(!unasked_check_due(now), "off: nothing is read at a start (upstream checked whatever the setting said)");
+
+        set_check_enabled(true);
+        assert!(unasked_check_due(now), "on: checked, as upstream did");
+        // As upstream: not again within half an hour of a check.
+        LAST_BACKGROUND.with(|l| l.set(Some(now)));
+        assert!(!unasked_check_due(now));
+        assert!(unasked_check_due(now + RECHECK_MILLIS));
+        LAST_BACKGROUND.with(|l| l.set(None));
+
+        settings::set(CHECK_KEY, prev_check.as_deref().unwrap_or("1"));
     }
 
     // ---- K0292: dedicated wording when install folder is not writable ---

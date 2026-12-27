@@ -262,7 +262,7 @@ pub fn open_editor(document: Option<(ibis_doc_model::Presentation, SharedString)
         let existing=cx.try_global::<StartWindows>().and_then(|s|s.0.values().find(|(w,start)|*start&&alive.contains(w)).map(|(w,_)|*w));
         if let Some(handle)=existing{crate::front::bring_to_front(cx,handle);return;}
     }
-    // A start window looks for a newer version (its 「ibisOffice を更新する」 button), whatever the setting says.
+    // A start window looks for a newer version (its 「ibisOffice を更新する」 button), unless the setting has it off (local fork).
     #[cfg(not(target_family = "wasm"))]
     if document.is_none() {
         crate::update::check_for_start_window(cx);
