@@ -1972,6 +1972,8 @@ pub struct Presentation {
 /// External HTTP(S) resource reference detected in an `.eml` email or Markdown file (K0260 R9–R12 / K0188 R5-6).
 /// Policy is explicit per entry: `.eml` uses `auto_load = false` (zero network requests until user InfoBar click),
 /// while Markdown `<img>` uses `auto_load = true` (automatic safe fetch via the shared `eml_fetch` pipeline).
+/// Local fork: the editor does not fetch the Markdown ones by itself either — both wait for the InfoBar, and `auto_load`
+/// only says what a failed one becomes (`shell/external_resources.rs`).
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct ExternalResourceRef {
     /// Canonical `http://` or `https://` URL (protocol-relative `//...` normalized to `https://...`).
@@ -2553,6 +2555,32 @@ impl Presentation {
                 }
             })
         }) || self.workbook.as_ref().map_or(false, |wb| wb.has_tables())
+    }
+
+    /// The addresses of the pictures IMAGE asks for in the workbook's sheets (of the cells that still hold their formula), each once.
+    /// Nothing is copied: the InfoBar asks of every frame whether one of them waits (`shell/external_resources.rs`).
+    pub fn web_image_addresses(&self) -> impl Iterator<Item = &str> {
+        let mut seen: Vec<&str> = Vec::new();
+        self.slides
+            .iter()
+            .flat_map(|slide| &slide.shapes)
+            .filter_map(|shape| match &shape.kind {
+                ShapeKind::Sheet(sheet) => Some(sheet),
+                _ => None,
+            })
+            .flat_map(|sheet| {
+                sheet.web_images.iter().filter_map(move |((row, column), spec)| {
+                    sheet.cell(*row, *column).is_some_and(|c| c.formula.is_some()).then_some(spec.source.as_str())
+                })
+            })
+            .filter(move |url| {
+                if seen.contains(url) {
+                    false
+                } else {
+                    seen.push(url);
+                    true
+                }
+            })
     }
 
     /// Whether the workbook's window is hidden (`<bookViews><workbookView visibility="hidden"/>`).

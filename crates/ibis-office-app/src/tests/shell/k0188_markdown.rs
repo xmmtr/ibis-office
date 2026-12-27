@@ -13,8 +13,9 @@ use crate::docx::ext::*;
 use crate::docx::flow_layout::{Item, pages};
 use crate::docx::scenarios::DocSteps;
 use crate::shell::actions::{Redo, Undo};
+use crate::shell::infobar::InfoBarKind;
 use crate::shell::links::{CAPTURE_URLS, open_external_url};
-use crate::shell::scenario::{Scenario, forget_drawn_texts};
+use crate::shell::scenario::{Scenario, button_probe, forget_drawn_texts};
 use ibis_doc_model::{Block, FlowPos, FlowRunKind, Link, MediaFormat};
 use ibis_formats::eml_fetch::FetchedImage;
 
@@ -495,7 +496,8 @@ fn r5_t05_t06_t07_nobr_layout_overflow_copy_search() {
     assert_eq!(hits_tag, 0, "find must not match hidden <nobr> tag");
 }
 
-/// T11, T13, T14: `.md` external `<img src="https://...">` auto-fetches without InfoBar, preserves explicit `width`/`height`
+/// T11, T13, T14: `.md` external `<img src="https://...">` is fetched once the user clicks the InfoBar button (local fork: upstream
+/// auto-fetched it without InfoBar), preserves explicit `width`/`height`
 /// (and aspect ratio for single-side `width`), falls back to muted `alt` text on 404, never touches SSRF/file URLs,
 /// leaves dirty/Undo untouched, embeds fetched PNGs into `.docx`/PDF, and keeps `<img src="https://...">` on `.md` save.
 fn r5_t11_t13_t14_external_img_auto_fetch() {
@@ -534,8 +536,22 @@ fn r5_t11_t13_t14_external_img_auto_fetch() {
 
     open_desktop_file(&mut s, &md_path);
 
-    // T11: NO InfoBar shown for `.md`; all 4 public URLs fetched automatically; SSRF/file never touched.
-    assert_eq!(s.with(|e, _| e.infobar_kind()), None, ".md auto-fetch must NOT show .eml InfoBar");
+    // Local fork (for the boss, who wants nothing fetched unasked): a `.md`'s external pictures wait for the InfoBar button, as a `.eml`'s
+    // do (K0260 T22) — upstream fetched them by itself here, with no bar.
+    assert_eq!(s.with(|e, _| e.infobar_kind()), Some(InfoBarKind::ExternalResources), ".md external pictures ask first");
+    assert!(calls.borrow().is_empty(), "nothing is fetched before the user agrees");
+    {
+        let _probe = button_probe::Probe::new();
+        s.update(|_, _, cx| cx.notify());
+        s.settle();
+        assert!(button_probe::bounds("infobar-btn-load-external-resources").is_some(), "Load button must be painted");
+    }
+    // What the button does.
+    s.update(|e, w, cx| e.load_external_resources(w, cx));
+    s.settle();
+
+    // T11: all 4 public URLs fetched once the user agreed; SSRF/file never touched; the bar is gone.
+    assert_eq!(s.with(|e, _| e.infobar_kind()), None, "the bar goes once the user agreed");
     let fetched = calls.borrow().clone();
     assert_eq!(fetched.len(), 4, "expected 4 public URL fetches (3 ok + 1 404), got {fetched:?}");
     assert!(fetched.iter().all(|u| u.starts_with("https://images.example.test/")), "{fetched:?}");

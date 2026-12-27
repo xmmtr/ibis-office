@@ -10,6 +10,12 @@
 //!   SSRF/size/redirect/MIME/pixel-limit guards without showing the email InfoBar, preserving explicit
 //!   HTML `width`/`height` dimensions and falling back to `alt` text on error without dirtying the document
 //!   or pushing an Undo entry.
+//!
+//! Local fork (for the boss, who wants nothing fetched unasked): a Markdown `<img>` waits for the same InfoBar
+//! button as a `.eml`'s pictures — the editor no longer loads them by itself at a start — and `auto_load` only
+//! says what a failed one becomes (its `alt` text, not the placeholder). So does a picture IMAGE asks for in a
+//! workbook (`render::web_image::is_held`): `BaseEditor::holds_web_images` has the bar ask for them, and the button
+//! lets them go (`render::web_image::release`).
 
 use std::sync::Arc;
 
@@ -58,8 +64,23 @@ fn resolved_external_image_size(
 
 impl BaseEditor {
     /// Load all pending external resources referenced by the active document (triggered by the InfoBar button for `.eml`, K0260).
+    /// Local fork: the button also lets go of the pictures IMAGE asks for in the workbook (`holds_web_images`).
     pub fn load_external_resources(&mut self, window: &mut Window, cx: &mut Context<Self>) {
+        let held = self.held_web_images();
+        if !held.is_empty() {
+            crate::render::web_image::release(&held);
+        }
         self.load_external_resources_filtered(false, window, cx);
+    }
+
+    /// Local fork: whether a picture IMAGE asks for in the active document waits for the user's agreement, so that the
+    /// InfoBar asks for it. (`render::web_image::is_held`: nothing was asked of the network for it.)
+    pub fn holds_web_images(&self) -> bool {
+        self.presentation().web_image_addresses().any(|url| crate::render::web_image::is_held(url))
+    }
+
+    fn held_web_images(&self) -> Vec<String> {
+        self.presentation().web_image_addresses().filter(|url| crate::render::web_image::is_held(url)).map(str::to_string).collect()
     }
 
     /// Automatically load pending `auto_load` external resources (Markdown `<img src="https://...">`, K0188 R5-6).

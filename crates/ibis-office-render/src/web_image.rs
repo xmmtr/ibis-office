@@ -12,8 +12,17 @@
 //! address). The desktop version fetches with the system's `curl` (as the
 //! updater does: no network library is linked); the web version with the
 //! browser's fetch (a server that does not allow it by CORS gives nothing).
+//!
+//! Local fork (for the boss, who wants nothing fetched unasked): a picture
+//! from an address waits for the user's agreement before anything is asked of
+//! the network — on the screen, in a print, in an export (as a `.eml`'s
+//! pictures do, K0260). Until then `poll` answers [`Poll::Held`] and
+//! `is_held` says so; the sheet's InfoBar 「リソースを読み込む」 calls `release`.
+//! Two ways fetch without being asked: the scenarios' fetcher (it stands in
+//! for the network) and `IBIS_LOAD_WEB_IMAGES` (for a conversion nobody can
+//! ask).
 
-use std::collections::{HashMap, VecDeque};
+use std::collections::{HashMap, HashSet, VecDeque};
 use std::sync::atomic::{AtomicU64, Ordering};
 use std::sync::{Arc, Mutex, MutexGuard};
 
@@ -62,6 +71,8 @@ pub enum Status {
     Pending,
     Ready,
     Failed(Failure),
+    /// Waits for the user's agreement (local fork): the network was not asked.
+    Held,
 }
 
 /// Where an address stands.
@@ -73,6 +84,8 @@ pub enum Poll {
     Ready(Arc<RenderImage>),
     /// Not fetched, or not a picture Excel takes (the cell is #CONNECT! or #VALUE!).
     Failed,
+    /// Not fetched: it waits for the user's agreement (local fork). The cell is the picture's place until then.
+    Held,
 }
 
 enum Entry {
@@ -126,6 +139,9 @@ pub fn curl_missing_notice() -> bool {
 
 /// Where `url` stands, without starting a fetch (an address not asked for yet is pending).
 pub fn status(url: &str) -> Status {
+    if is_held(url) {
+        return Status::Held;
+    }
     match state().entries.get(url) {
         Some(Entry::Bytes(_)) => Status::Ready,
         Some(Entry::Failed(at, f)) if ibis_office_base::clock::unix_millis().saturating_sub(*at) < RETRY_MS => Status::Failed(*f),
@@ -145,8 +161,56 @@ fn fetcher() -> &'static Mutex<Option<Fetcher>> {
 /// what was fetched.
 #[allow(dead_code)]
 pub fn set_fetcher(f: Option<Fetcher>) {
+    SCENARIO.store(f.is_some(), Ordering::Relaxed);
     *fetcher().lock().unwrap_or_else(|e| e.into_inner()) = f;
     forget_all();
+}
+
+/// (Local fork) Fetch through `f` instead of the network while a picture still waits for the user's agreement — unlike `set_fetcher`,
+/// the scenarios', which fetches without being asked. For the tests of the gate; `None` puts the network back. Forgets what was fetched.
+#[allow(dead_code)]
+pub fn set_fetcher_asking(f: Option<Fetcher>) {
+    SCENARIO.store(false, Ordering::Relaxed);
+    *fetcher().lock().unwrap_or_else(|e| e.into_inner()) = f;
+    forget_all();
+}
+
+/// (Local fork) Whether the scenarios' fetcher stands in for the network.
+static SCENARIO: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
+
+/// (Local fork) Whether every address is fetched without being asked: the scenarios' fetcher stands in for the network, and
+/// `IBIS_LOAD_WEB_IMAGES` (other than `0`) is for a conversion nobody can ask.
+fn unasked_fetch() -> bool {
+    static BY_ENV: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
+    SCENARIO.load(Ordering::Relaxed) || *BY_ENV.get_or_init(|| std::env::var("IBIS_LOAD_WEB_IMAGES").is_ok_and(|v| v != "0"))
+}
+
+/// (Local fork) The addresses the user agreed to (`release`).
+fn released() -> MutexGuard<'static, HashSet<String>> {
+    static RELEASED: std::sync::OnceLock<Mutex<HashSet<String>>> = std::sync::OnceLock::new();
+    RELEASED.get_or_init(|| Mutex::new(HashSet::new())).lock().unwrap_or_else(|e| e.into_inner())
+}
+
+/// (Local fork) Whether the picture at `url` waits for the user's agreement: an https address not agreed to while the network
+/// would be asked. (The others fail before anything is fetched, as Excel's `#BLOCKED!` and `#VALUE!` do.)
+pub fn is_held(url: &str) -> bool {
+    !unasked_fetch() && !released().contains(url) && url.get(..8).is_some_and(|p| p.eq_ignore_ascii_case("https://"))
+}
+
+/// (Local fork) The user agreed to the pictures at `urls` (the InfoBar button): they are fetched when drawn again.
+pub fn release(urls: &[String]) {
+    let agreed = {
+        let mut r = released();
+        urls.iter().any(|url| r.insert(url.clone()))
+    };
+    if agreed {
+        GENERATION.fetch_add(1, Ordering::AcqRel);
+    }
+}
+
+/// (Local fork) Forgets what the user agreed to, as a scenario starts from the application's own start.
+pub(crate) fn forget_released_for_test() {
+    released().clear();
 }
 
 /// Forget every picture (fetched again when drawn).
@@ -197,7 +261,8 @@ pub fn poll_at(url: &str, shown: Option<(u32, u32)>, cx: &gpui_kit::App) -> Poll
     let found = poll_now(url, shown, cx);
     match found {
         Poll::Pending => crate::drawn_once::waits(("address", url)),
-        Poll::Failed => crate::drawn_once::lost(("address", url)),
+        // Not had — failed, or (local fork) waiting for the user: a drawing made once does without it.
+        Poll::Failed | Poll::Held => crate::drawn_once::lost(("address", url)),
         Poll::Ready(_) => {}
     }
     found
@@ -205,6 +270,9 @@ pub fn poll_at(url: &str, shown: Option<(u32, u32)>, cx: &gpui_kit::App) -> Poll
 
 /// Starts fetching the picture at `url` if it was not asked for, for a drawing that waits for it (`wait_for`, `web_pdf`).
 pub fn ask(url: &str) {
+    if is_held(url) {
+        return;
+    }
     let mut s = state();
     if !s.entries.contains_key(url) {
         s.entries.insert(url.to_string(), Entry::Pending);
@@ -225,6 +293,9 @@ pub fn wait_for(urls: &[String]) {
 }
 
 fn poll_now(url: &str, shown: Option<(u32, u32)>, cx: &gpui_kit::App) -> Poll {
+    if is_held(url) {
+        return Poll::Held;
+    }
     let now = ibis_office_base::clock::unix_millis();
     let mut s = state();
     match s.entries.get(url) {

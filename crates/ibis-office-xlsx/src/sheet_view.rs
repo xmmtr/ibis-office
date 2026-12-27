@@ -1332,6 +1332,15 @@ pub fn sheet_element(sheet: &Arc<Sheet>, frame: EmuRect, scale: f32, res: &Resou
                     match crate::render::web_image::poll_at(&spec.source, shown, cx) {
                         crate::render::web_image::Poll::Pending => waiting = true,
                         crate::render::web_image::Poll::Failed => {}
+                        // Local fork: the picture waits for the user's agreement (the InfoBar above the sheet says so). Its place is marked on
+                        // the screen; a drawing made once (a print, an export) has nothing.
+                        crate::render::web_image::Poll::Held => {
+                            if !crate::render::drawn_once::on() {
+                                use gpui_kit::component::ActiveTheme as _;
+                                let place = Bounds::new(point(o.x + px(rect.0), o.y + px(rect.1)), size(px(cw), px(ch)));
+                                window.paint_quad(fill(place, transparent_black()).border_color(cx.theme().border).border_widths(px(1.0)));
+                            }
+                        }
                         crate::render::web_image::Poll::Ready(image) => {
                             // (The picture may have been made smaller than it is stored: the layout is by the stored size.)
                             let natural = image.size(0);
@@ -2180,11 +2189,11 @@ fn layout(sheet: &Sheet, scale: f32, ctx: &LayoutContext, overlay: Option<&super
         // its 28 pt text cut at the row's edges, so it is not the ratio alone; between 28 and 36 pt is not measured).
         let too_big = ctx.print && style.font_size > 3200 && style.font_size as f32 / 100.0 * px_per_point > (bottom - top) * 1.3;
         // IMAGE: the picture is drawn over the cell (its text is not), or the error Excel shows when it is not there.
-        // While it is fetched Excel shows #BUSY!.
+        // While it is fetched Excel shows #BUSY!; one that waits for the user (local fork) has its place, as a picture has.
         let image_failure = ctx.images.get(&(cell.row, cell.column)).and_then(|u| match crate::render::web_image::status(u) {
             crate::render::web_image::Status::Failed(f) => Some(f.error()),
             crate::render::web_image::Status::Pending => Some(ibis_calc::CellError::Busy),
-            crate::render::web_image::Status::Ready => None,
+            crate::render::web_image::Status::Ready | crate::render::web_image::Status::Held => None,
         });
         let hidden_by_image = ctx.images.contains_key(&(cell.row, cell.column)) && image_failure.is_none();
         let is_formula_display = sheet.show_formulas && cell.formula.is_some();

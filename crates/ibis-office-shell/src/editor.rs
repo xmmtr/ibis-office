@@ -2251,9 +2251,9 @@ impl BaseEditor {
             self.cancel_load_notices();
         } else {
             self.tell_page_loaded(window, cx);
-            if self.presentation().external_resources.iter().any(|r| r.auto_load && !r.loaded) {
-                self.load_auto_external_resources(window, cx);
-            }
+            // Local fork (for the boss, who wants nothing fetched unasked): upstream loaded Markdown `<img src="https://…">` by itself here
+            // (K0188 R5-6). In this fork such a picture waits for the InfoBar button, as a `.eml`'s do: `infobar_kind` asks for every
+            // external resource that is not loaded.
         }
         cx.notify();
     }

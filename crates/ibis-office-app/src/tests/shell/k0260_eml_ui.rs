@@ -32,6 +32,9 @@ pub(crate) fn all() -> Vec<(&'static str, fn())> {
         ("shell::k0260_t33_drag_and_drop_eml_opens_document", t33_drag_and_drop_eml_opens_document),
         ("shell::k0260_t34_infobar_follows_active_tab", t34_infobar_follows_active_tab),
         ("shell::k0260_t35_existing_formats_non_regression", t35_existing_formats_non_regression),
+        ("shell::markdown_picture_waits_for_the_bar", markdown_picture_waits_for_the_bar),
+        ("shell::xlsx_picture_from_an_address_waits_for_the_bar", xlsx_picture_from_an_address_waits_for_the_bar),
+        ("shell::web_image_waits_for_the_user", web_image_waits_for_the_user),
     ]
 }
 
@@ -683,4 +686,132 @@ fn t35_existing_formats_non_regression() {
         assert_eq!(s.with(|e, _| e.kind()), Kind::Document, "{name} must open as Document");
         assert_eq!(s.with(|e, _| e.infobar_kind()), None, "{name} must not trigger ExternalResources InfoBar");
     }
+}
+
+// ---------------------------------------------------------------------------
+// Local fork: a workbook's picture from an address waits for the same bar
+// ---------------------------------------------------------------------------
+
+/// Local fork (for the boss, who wants nothing fetched unasked): a Markdown `<img src="https://…">` waits for the same bar — nothing is
+/// fetched when the file is opened, the button fetches it. Upstream fetched it by itself (its test of that, K0188 T11, needs the author's
+/// private `test/editing/` fixtures; this one stands on its own).
+fn markdown_picture_waits_for_the_bar() {
+    let mut s = Scenario::start_view();
+    let dir = s.dir();
+    let md_path = dir.join("held.md");
+    std::fs::write(&md_path, "# A picture from an address\n\n<img src=\"https://images.example.test/logo.png\" alt=\"LOGO\" width=\"120\">\n").unwrap();
+
+    let png = make_png(40, 20, [220, 40, 40, 255]);
+    let calls = Rc::new(RefCell::new(Vec::<String>::new()));
+    let calls_hook = Rc::clone(&calls);
+    let bytes = png.clone();
+    s.update(move |e, _, _| {
+        e.external_resource_fetcher = Some(Rc::new(move |url: &str| {
+            calls_hook.borrow_mut().push(url.to_string());
+            Ok(FetchedImage { format: MediaFormat::Png, bytes: bytes.clone(), width_px: 40, height_px: 20 })
+        }));
+    });
+    let in_document = |s: &mut Scenario| s.with(|e, _| e.presentation().media.iter().any(|m| m.data.as_ref() == png.as_slice()));
+
+    open_desktop_file(&mut s, &md_path);
+    assert_eq!(s.with(|e, _| e.infobar_kind()), Some(InfoBarKind::ExternalResources), "the bar asks for the picture");
+    assert!(calls.borrow().is_empty(), "nothing is fetched before the user agrees");
+    assert!(!in_document(&mut s), "the placeholder is still there");
+
+    click_infobar_load_button(&mut s);
+    assert_eq!(calls.borrow().as_slice(), ["https://images.example.test/logo.png"], "agreed: the picture is asked for");
+    assert!(in_document(&mut s), "the fetched picture is in the document");
+    assert_eq!(s.with(|e, _| e.infobar_kind()), None, "the bar goes once the user agreed");
+}
+
+/// Local fork (for the boss, who wants nothing fetched unasked): a picture IMAGE asks for in a workbook is not fetched when the
+/// cell is drawn — the InfoBar asks for it, and its button lets it go. Upstream fetched it by itself as soon as it was shown.
+fn xlsx_picture_from_an_address_waits_for_the_bar() {
+    use crate::render::web_image;
+
+    let mut s = Scenario::start_view();
+    let dir = s.dir();
+    let xlsx_path = dir.join("held.xlsx");
+    std::fs::write(&xlsx_path, ibis_formats::blank_file(Kind::Workbook).unwrap()).unwrap();
+    open_desktop_file(&mut s, &xlsx_path);
+    assert_eq!(s.with(|e, _| e.infobar_kind()), None, "a workbook that asks for no picture has no bar");
+
+    // A fetcher that stands in for the network but leaves the gate closed: what is asked, and when, is seen.
+    let asked = std::sync::Arc::new(std::sync::atomic::AtomicUsize::new(0));
+    let told = std::sync::Arc::clone(&asked);
+    let png = make_png(24, 24, [10, 120, 220, 255]);
+    web_image::set_fetcher_asking(Some(std::sync::Arc::new(move |_| {
+        told.fetch_add(1, std::sync::atomic::Ordering::SeqCst);
+        Ok(png.clone())
+    })));
+
+    // A1, selected when a blank workbook opens.
+    s.type_text("=IMAGE(\"https://img.test/held.png\")");
+    s.key("enter");
+    s.settle();
+
+    let url = "https://img.test/held.png";
+    assert_eq!(s.with(|e, _| e.presentation().web_image_addresses().map(str::to_string).collect::<Vec<_>>()), vec![url.to_string()], "the formula asked for the address");
+    assert_eq!(s.with(|e, _| e.infobar_kind()), Some(InfoBarKind::ExternalResources), "the bar asks for it");
+    assert!(s.with(|_, app| matches!(web_image::poll(url, app), web_image::Poll::Held)), "nothing is asked of the network before the user agrees");
+    assert_eq!(asked.load(std::sync::atomic::Ordering::SeqCst), 0, "nothing was asked for");
+
+    // What the button does.
+    s.update(|e, w, cx| e.load_external_resources(w, cx));
+    assert!(!web_image::is_held(url), "agreed: the address is let go");
+    assert_eq!(s.with(|e, _| e.infobar_kind()), None, "the bar goes once the user agreed");
+
+    // Agreed: the picture is asked for, and comes.
+    for _ in 0..500 {
+        s.settle();
+        if !matches!(web_image::status(url), web_image::Status::Pending | web_image::Status::Held) {
+            break;
+        }
+        std::thread::sleep(std::time::Duration::from_millis(10));
+    }
+    assert_eq!(web_image::status(url), web_image::Status::Ready);
+    assert_eq!(asked.load(std::sync::atomic::Ordering::SeqCst), 1, "asked for once");
+    web_image::set_fetcher(None);
+}
+
+/// Local fork: the gate itself (`render::web_image`; its own crate's tests do not build from the public source, so it is tried here).
+/// Nothing is asked of the network before the user agrees, an export's `wait_for` does not wait for it, and the scenarios' fetcher
+/// fetches without being asked. (Nothing reaches the network here either.)
+fn web_image_waits_for_the_user() {
+    use std::sync::atomic::{AtomicUsize, Ordering};
+    use std::sync::Arc;
+
+    use crate::render::web_image;
+
+    let asked = Arc::new(AtomicUsize::new(0));
+    let told = Arc::clone(&asked);
+    web_image::set_fetcher_asking(Some(Arc::new(move |_: &str| {
+        told.fetch_add(1, Ordering::SeqCst);
+        Err(web_image::Failure::Connect)
+    })));
+
+    let url = "https://held.invalid/a.png".to_string();
+    assert!(web_image::is_held(&url));
+    assert_eq!(web_image::status(&url), web_image::Status::Held);
+    // What an export does: it does not wait for it, and does not ask.
+    web_image::wait_for(&[url.clone()]);
+    assert_eq!(asked.load(Ordering::SeqCst), 0, "nothing is asked of the network before the user agrees");
+    assert_eq!(web_image::pending(), 0, "nothing was started");
+
+    web_image::release(&[url.clone()]);
+    assert!(!web_image::is_held(&url));
+    web_image::wait_for(&[url.clone()]);
+    assert_eq!(web_image::status(&url), web_image::Status::Failed(web_image::Failure::Connect), "agreed: the address is asked");
+    assert_eq!(asked.load(Ordering::SeqCst), 1);
+    // (Agreeing twice asks for nothing more.)
+    web_image::release(&[url.clone()]);
+    assert_eq!(asked.load(Ordering::SeqCst), 1);
+    // The others fail before anything is fetched, so they are not held.
+    assert!(!web_image::is_held("http://held.invalid/a.png"));
+    assert!(!web_image::is_held("a.png"));
+
+    // The scenarios' fetcher stands in for the network: nothing waits.
+    web_image::set_fetcher(Some(Arc::new(|_: &str| Err(web_image::Failure::Connect))));
+    assert!(!web_image::is_held("https://other.invalid/a.png"));
+    web_image::set_fetcher(None);
 }

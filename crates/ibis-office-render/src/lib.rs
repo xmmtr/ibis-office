@@ -34,6 +34,7 @@ pub fn forget_pictures_for_test() {
     soft_edge::forget_all();
     shape_view::forget_pattern_pictures();
     web_image::forget_all();
+    web_image::forget_released_for_test();
     web_image::set_fetcher(None);
     ibis_office_base::picture_cache::set_limit(ibis_office_base::picture_cache::DEFAULT_LIMIT);
     ibis_office_base::picture_cache::set_downscale(ibis_office_base::picture_cache::Downscale::Cpu);

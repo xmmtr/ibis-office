@@ -2220,6 +2220,7 @@ pub(crate) fn render(mut presentation: Presentation, options: &Options) -> Resul
     let _every_picture = ibis_office_base::picture_cache::unlimited();
     // Each page is drawn once: what comes late is waited for, and what cannot be had is counted (K0304).
     let drawing = crate::render::drawn_once::begin();
+    // (Local fork: a picture that waits for the user's agreement is not had — nothing is asked of the network — and counts as lost.)
     let addresses = image_addresses(&presentation);
     #[cfg(not(target_family = "wasm"))]
     crate::render::web_image::wait_for(&addresses);
@@ -2718,16 +2719,7 @@ pub(crate) fn lost_pictures(count: usize) -> Option<String> {
 
 /// The addresses of the pictures IMAGE shows in the workbook, of the cells that still hold a formula.
 fn image_addresses(presentation: &Presentation) -> Vec<String> {
-    let mut urls: Vec<String> = Vec::new();
-    for shape in presentation.slides.iter().flat_map(|slide| &slide.shapes) {
-        let ibis_doc_model::ShapeKind::Sheet(sheet) = &shape.kind else { continue };
-        for ((row, column), spec) in &sheet.web_images {
-            if sheet.cell(*row, *column).is_some_and(|c| c.formula.is_some()) && !urls.contains(&spec.source.to_string()) {
-                urls.push(spec.source.to_string());
-            }
-        }
-    }
-    urls
+    presentation.web_image_addresses().map(str::to_string).collect()
 }
 
 /// Add the pages of a worksheet to `writer`: each `pages` part of the

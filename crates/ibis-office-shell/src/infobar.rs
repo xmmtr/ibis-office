@@ -179,9 +179,10 @@ impl BaseEditor {
         if self.signature.present {
             return Some(InfoBarKind::DigitalSignature);
         }
-        // Unloaded manual-consent external resources (e.g. remote images in `.eml`, K0260): blocked by default until user opt-in.
-        // Auto-load entries (Markdown `<img>`, K0188 R5-6) fetch automatically without blocking behind an InfoBar.
-        if self.presentation().external_resources.iter().any(|r| !r.loaded && !r.auto_load) {
+        // Unloaded external resources: remote pictures of `.eml` (K0260) and of Markdown (K0188 R5-6), blocked by default until user opt-in.
+        // Upstream fetched the Markdown ones by itself with no bar; local fork: every one of them waits for the bar, and so do the pictures
+        // IMAGE asks for in a workbook (`external_resources::BaseEditor::holds_web_images`).
+        if self.presentation().external_resources.iter().any(|r| !r.loaded) || self.holds_web_images() {
             return Some(InfoBarKind::ExternalResources);
         }
         // A Marp deck the host's automatic save did not write (K0284): until it is saved.
